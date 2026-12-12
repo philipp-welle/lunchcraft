@@ -1,0 +1,7 @@
+# Local personal state & uploads (stay private on your PC — sync via Google Drive!)
+data/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+static/images/dishes/_manifest.json

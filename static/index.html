@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LunchCraft — Weekly Dual-Portion Meal Planner</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🥗</div>
+        <div>
+          <h1 class="brand-title">LunchCraft</h1>
+          <p class="brand-sub" id="brand-sub">3 lunches/wk · 4 portions (2 today + 2 work)</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+        <button class="nav-tab active" data-tab="week" role="tab" aria-selected="true">
+          This Week <span class="tab-pill">3</span>
+        </button>
+        <button class="nav-tab" data-tab="grocery" role="tab" aria-selected="false">
+          Grocery List <span class="tab-pill" id="badge-grocery">0</span>
+        </button>
+        <button class="nav-tab" data-tab="recipes" role="tab" aria-selected="false">
+          Recipe Book <span class="tab-pill" id="badge-recipes">0</span>
+        </button>
+        <button class="nav-tab" data-tab="history" role="tab" aria-selected="false">
+          History <span class="tab-pill" id="badge-history">0</span>
+        </button>
+        <button class="nav-tab" data-tab="settings" role="tab" aria-selected="false">
+          Settings
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: THIS WEEK -->
+    <section id="tab-week" class="tab-panel active">
+      <div class="week-toolbar">
+        <div class="toolbar-left">
+          <button id="btn-regenerate" class="btn btn-primary">
+            ↻ Regenerate Week
+          </button>
+          <button id="btn-toggle-filters" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="filters-drawer">
+            ⚙ Filters <span id="active-filters-summary" class="filter-summary-pill"></span>
+          </button>
+        </div>
+
+        <button id="btn-commit-week" class="btn btn-ghost">
+          ✓ Log Week to History
+        </button>
+      </div>
+
+      <div id="filters-drawer" class="filters-drawer card hidden">
+        <div class="filters-drawer-row">
+          <label class="toggle-chip" title="Replace chicken & red meat/fish slots with high-protein vegetarian dishes">
+            <input type="checkbox" id="ctl-all-veggie" />
+            <span>🌿 All-Veggie Week</span>
+          </label>
+
+          <label class="toggle-chip" title="Filter out dishes that take longer than 45 minutes on your lunch break">
+            <input type="checkbox" id="ctl-lunch-time" checked />
+            <span>⏱ ≤ 45 min</span>
+          </label>
+
+          <label class="toggle-chip" title="Exclude dishes marked 'Best eaten fresh' so all 3 pack cleanly for work">
+            <input type="checkbox" id="ctl-packable" />
+            <span>🥡 Work-Lunch Friendly</span>
+          </label>
+
+          <div class="inline-select">
+            <label for="ctl-steak-mode">🥩 Steak Night</label>
+            <select id="ctl-steak-mode">
+              <option value="auto">Auto (every ~3 wks)</option>
+              <option value="force">Include this week</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+
+          <div class="inline-select">
+            <label for="ctl-new-mix">✨ New Picks</label>
+            <select id="ctl-new-mix">
+              <option value="0">0 (Usuals only)</option>
+              <option value="1">1 new / wk</option>
+              <option value="2">2 new / wk</option>
+            </select>
+          </div>
+
+          <div class="inline-select" title="Automatically hide low-rated dishes from weekly suggestions (unrated dishes still appear)">
+            <label for="ctl-rating-filter">★ Dislikes</label>
+            <select id="ctl-rating-filter">
+              <option value="2">Hide ≤ 2★</option>
+              <option value="1">Hide 1★ only</option>
+              <option value="3">4★+ &amp; Unrated</option>
+              <option value="0">Allow all</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="week-summary" class="week-status-line"></div>
+
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <!-- TAB 2: GROCERY LIST -->
+    <section id="tab-grocery" class="tab-panel">
+      <div class="panel-header card">
+        <div>
+          <h2>Combined Weekly Grocery List</h2>
+          <p class="muted" id="grocery-subtitle">Scaled for 4 portions per dish (2× Cristina + 2× You)</p>
+        </div>
+        <div class="header-actions">
+          <span class="progress-text" id="grocery-progress">0 / 0 checked</span>
+          <button id="btn-copy-grocery" class="btn btn-primary">📋 Copy List</button>
+          <button id="btn-reset-grocery" class="btn btn-ghost">Reset Checks</button>
+        </div>
+      </div>
+
+      <form id="form-extra-grocery" class="extra-form card">
+        <input type="text" id="extra-name" placeholder="Add extra item (e.g. Greek yogurt, apples, oats)..." required />
+        <input type="number" id="extra-amount" value="1" min="0.5" step="0.5" class="input-sm" />
+        <select id="extra-unit" class="input-sm">
+          <option value="pcs">pcs</option>
+          <option value="g">g</option>
+          <option value="ml">ml</option>
+          <option value="cans">cans</option>
+          <option value="tbsp">tbsp</option>
+        </select>
+        <select id="extra-aisle">
+          <option value="Produce & Herbs">Produce & Herbs</option>
+          <option value="Meat & Seafood">Meat & Seafood</option>
+          <option value="Dairy & Eggs">Dairy & Eggs</option>
+          <option value="Pantry & Grains">Pantry & Grains</option>
+          <option value="Canned & Legumes">Canned & Legumes</option>
+          <option value="Spices & Sauces">Spices & Sauces</option>
+          <option value="Bakery & Frozen">Bakery & Frozen</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">+ Add</button>
+      </form>
+
+      <div id="grocery-aisles" class="aisle-grid"></div>
+    </section>
+
+    <!-- TAB 3: RECIPE BOOK -->
+    <section id="tab-recipes" class="tab-panel">
+      <div class="panel-header card">
+        <div>
+          <h2>Recipe Book</h2>
+          <p class="muted" id="recipes-subtitle">Your 69 classics + curated high-fiber/high-protein picks + Steak-Night splits</p>
+        </div>
+        <button id="btn-add-recipe" class="btn btn-primary">+ Add Recipe</button>
+      </div>
+
+      <div class="filter-bar card">
+        <input type="search" id="recipe-search" placeholder="Search dishes, ingredients, cuisines..." />
+        <select id="filter-main">
+          <option value="">All Mains</option>
+          <option value="chicken">Chicken</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="fish">Fish</option>
+          <option value="shrimp">Shrimp / Seafood</option>
+          <option value="beef">Beef</option>
+          <option value="steak_split">Steak Night Split</option>
+          <option value="pork">Pork</option>
+          <option value="bacon/ham">Bacon / Ham</option>
+          <option value="sausage">Sausage</option>
+        </select>
+        <select id="filter-carb">
+          <option value="">All Carbs</option>
+          <option value="Rice">Rice</option>
+          <option value="Noodle">Noodle</option>
+          <option value="Potato">Potato</option>
+          <option value="Quinoa/Couscous">Quinoa / Couscous</option>
+          <option value="Bread">Bread / Wraps</option>
+          <option value="None">No Carb Base</option>
+        </select>
+        <select id="filter-source">
+          <option value="">All Sources</option>
+          <option value="user">Your Usuals</option>
+          <option value="curated">Curated Healthy Picks</option>
+          <option value="custom">Added by You</option>
+        </select>
+        <select id="filter-rating">
+          <option value="all">All Ratings</option>
+          <option value="hide_disliked">Hide Disliked (≤ 2★)</option>
+          <option value="4plus">4★ &amp; 5★ Liked</option>
+          <option value="5only">5★ Favorites Only</option>
+          <option value="unrated">Unrated (Try Next)</option>
+          <option value="disliked">Disliked (1★–2★)</option>
+        </select>
+        <select id="filter-sort">
+          <option value="recommended">Sort: Best Match</option>
+          <option value="rating">Sort: Highest Rated</option>
+          <option value="fiber">Sort: Highest Fiber</option>
+          <option value="fast">Sort: Fastest Prep</option>
+          <option value="alpha">Sort: A–Z</option>
+        </select>
+        <label class="toggle-chip compact">
+          <input type="checkbox" id="filter-fast" />
+          <span>≤ 45m</span>
+        </label>
+        <label class="toggle-chip compact">
+          <input type="checkbox" id="filter-packable" />
+          <span>Packable</span>
+        </label>
+        <label class="toggle-chip compact">
+          <input type="checkbox" id="filter-fav" />
+          <span>♥ Favs</span>
+        </label>
+      </div>
+
+      <div class="muted results-count" id="recipe-count"></div>
+      <div id="recipe-grid" class="recipe-grid"></div>
+    </section>
+
+    <!-- TAB 4: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="panel-header card">
+        <div>
+          <h2>Meal History & Repeat Cooldown</h2>
+          <p class="muted" id="history-subtitle">Logged weeks prevent dishes from repeating too soon.</p>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <form id="form-settings" class="settings-grid">
+        <div class="card settings-card">
+          <h3>🎯 Partner Goals (Weight-Loss Lunch)</h3>
+          <div class="form-row">
+            <label>Name <input type="text" id="set-partner-name" required /></label>
+          </div>
+          <div class="form-row three">
+            <label>Target kcal <input type="number" id="set-partner-kcal" min="300" max="1200" step="10" required /></label>
+            <label>Protein (g) <input type="number" id="set-partner-protein" min="15" max="100" required /></label>
+            <label>Fiber (g) <input type="number" id="set-partner-fiber" min="4" max="35" required /></label>
+          </div>
+          <p class="hint">The portion solver keeps protein & veggies high for satiety while dialing back carbs & rich fats to hit this calorie budget.</p>
+        </div>
+
+        <div class="card settings-card">
+          <h3>⚡ Your Goals (Higher-Calorie Lunch)</h3>
+          <div class="form-row">
+            <label>Name <input type="text" id="set-user-name" required /></label>
+          </div>
+          <div class="form-row three">
+            <label>Target kcal <input type="number" id="set-user-kcal" min="400" max="1800" step="10" required /></label>
+            <label>Protein (g) <input type="number" id="set-user-protein" min="20" max="120" required /></label>
+            <label>Fiber (g) <input type="number" id="set-user-fiber" min="4" max="40" required /></label>
+          </div>
+          <p class="hint">Boosts your carb & healthy-fat plate portion first, and suggests effortless plate toppers when a lean dish has a calorie gap.</p>
+        </div>
+
+        <div class="card settings-card full-span">
+          <h3>🗓️ Weekly Cooking Defaults</h3>
+          <div class="form-row four">
+            <label>
+              Days per dish (portions = ×2)
+              <input type="number" id="set-days-per-dish" min="1" max="4" required />
+            </label>
+            <label>
+              Max lunch prep time (min)
+              <input type="number" id="set-max-prep" min="15" max="180" step="5" required />
+            </label>
+            <label>
+              Avoid repeats for (weeks)
+              <input type="number" id="set-cooldown" min="0" max="12" required />
+            </label>
+            <label>
+              Health & fiber priority
+              <select id="set-health-prio">
+                <option value="high">High (prioritize fiber & lean protein)</option>
+                <option value="balanced">Balanced (more comfort classics)</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row two">
+            <label>
+              Auto-filter out low-rated recipes (long-run star filter)
+              <select id="set-exclude-rating">
+                <option value="2">Exclude 1★ &amp; 2★ dislikes (Recommended)</option>
+                <option value="1">Exclude 1★ only</option>
+                <option value="3">Only suggest 4★–5★ &amp; Unrated</option>
+                <option value="0">Off (allow all ratings)</option>
+              </select>
+              <span class="hint">Unrated dishes always remain eligible so you can keep discovering new recipes.</span>
+            </label>
+          </div>
+
+          <div class="settings-actions">
+            <button type="submit" class="btn btn-primary">Save Settings & Recalculate Portions</button>
+            <button type="button" id="btn-reset-settings" class="btn btn-ghost">Reset to Smart Defaults</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- MODAL: COOK & PLATE DETAIL -->
+  <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span id="detail-badges" class="badge-row"></span>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button class="icon-btn modal-close" data-close="modal-detail" aria-label="Close">✕</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SWAP SLOT -->
+  <div id="modal-swap" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="swap-title">Swap Dish</h2>
+          <p class="muted" id="swap-subtitle">Ranked alternatives matching your week's variety & filters</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="modal-swap" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="search" id="swap-search" class="swap-search" placeholder="Or search any recipe in your book..." />
+        <div id="swap-list" class="swap-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT RECIPE -->
+  <div id="modal-recipe-form" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2 id="recipe-form-title">Add New Recipe</h2>
+        <button class="icon-btn modal-close" data-close="modal-recipe-form" aria-label="Close">✕</button>
+      </div>
+      <form id="form-recipe" class="modal-body">
+        <input type="hidden" id="rf-id" />
+        <div class="form-row two">
+          <label>Dish Name * <input type="text" id="rf-name" required placeholder="e.g. Mediterranean Chickpea Bowl" /></label>
+          <label>Recipe URL (optional) <input type="url" id="rf-url" placeholder="https://..." /></label>
+        </div>
+        <div class="form-row">
+          <label>Photo URL (optional — or upload a photo anytime in Cook &amp; Plate)
+            <input type="text" id="rf-image" placeholder="/images/dishes/... or https://..." />
+          </label>
+        </div>
+        <div class="form-row four">
+          <label>Main
+            <select id="rf-main">
+              <option value="chicken">Chicken</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="fish">Fish</option>
+              <option value="shrimp">Shrimp / Seafood</option>
+              <option value="beef">Beef</option>
+              <option value="steak_split">Steak Night Split</option>
+              <option value="pork">Pork</option>
+              <option value="bacon/ham">Bacon / Ham</option>
+              <option value="sausage">Sausage</option>
+            </select>
+          </label>
+          <label>Carbs
+            <select id="rf-carbs">
+              <option value="Rice">Rice</option>
+              <option value="Noodle">Noodle</option>
+              <option value="Potato">Potato</option>
+              <option value="Quinoa/Couscous">Quinoa/Couscous</option>
+              <option value="Bread">Bread</option>
+              <option value="None">None</option>
+            </select>
+          </label>
+          <label>Cuisine
+            <input type="text" id="rf-category" value="Mediterranean" required />
+          </label>
+          <label>Prep (min)
+            <input type="number" id="rf-prep" value="30" min="5" max="180" required />
+          </label>
+        </div>
+        <div class="form-row three">
+          <label>Work-Lunch Packability
+            <select id="rf-packability">
+              <option value="excellent">Excellent (reheats/travels great)</option>
+              <option value="good">Good (minor tip needed)</option>
+              <option value="fresh_best">Best Eaten Fresh</option>
+            </select>
+          </label>
+          <label>Health Score (1-10)
+            <input type="number" id="rf-health" value="8" min="1" max="10" />
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="rf-steak" />
+            <span>Steak Night Split Dish</span>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Ingredients (per 1 reference serving — macros auto-calculated!)
+            <textarea id="rf-ingredients" rows="5" placeholder="155g chicken thighs&#10;65g basmati rice&#10;120g broccoli&#10;100g black beans&#10;10ml olive oil"></textarea>
+            <span class="hint">One per line or comma-separated, e.g. <code>150g salmon</code>, <code>60g quinoa</code>, <code>2 pcs eggs</code>.</span>
+          </label>
+        </div>
+        <div class="form-row two">
+          <label>Packing Tip <input type="text" id="rf-pack-tip" placeholder="e.g. Pack sauce in small tub" /></label>
+          <label>Calorie Top-up for You <input type="text" id="rf-booster" placeholder="e.g. +40g rice & half avocado (+280 kcal)" /></label>
+        </div>
+        <div class="form-row">
+          <label>Cooking Instructions (one step per line)
+            <textarea id="rf-steps" rows="4" placeholder="1. Cook basmati rice 12-15 min.&#10;2. Sear chicken thighs in stainless pan 6 min..."></textarea>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Healthy Fiber/Protein Tweaks (one per line)
+            <textarea id="rf-tweaks" rows="2" placeholder="Add 100g spinach at the end for extra fiber"></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost modal-close" data-close="modal-recipe-form">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

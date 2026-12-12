@@ -1,0 +1,1 @@
+"""Cooking Recommender application package."""

@@ -1,0 +1,25 @@
+{
+  "name": "LunchCraft — Dual-Portion Meal Planner",
+  "short_name": "LunchCraft",
+  "description": "Weekly 3-lunch dual-portion meal planner & shared grocery list for two goals.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ed",
+  "theme_color": "#22543d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

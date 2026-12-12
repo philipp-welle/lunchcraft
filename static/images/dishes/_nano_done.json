@@ -1,0 +1,238 @@
+{
+  "u-pad-krapaow": {
+    "status": "done",
+    "preexisting": true
+  },
+  "u-kaese-spaetzle": {
+    "status": "done",
+    "preexisting": true
+  },
+  "s-chimichurri-steak-halloumi": {
+    "status": "done",
+    "preexisting": true
+  },
+  "u-huehner-frikasee": {
+    "status": "done",
+    "size": 709028
+  },
+  "u-spaetzle-pilzrahmsauce": {
+    "status": "done",
+    "size": 802237
+  },
+  "u-thai-chicken-curry": {
+    "status": "done",
+    "size": 788030
+  },
+  "u-indische-linsen-hf": {
+    "status": "done",
+    "size": 773988
+  },
+  "u-indische-linsen-yt": {
+    "status": "done",
+    "size": 839315
+  },
+  "u-pizza": {
+    "status": "done",
+    "size": 849680
+  },
+  "u-spaghetti-bolognese": {
+    "status": "done",
+    "size": 781808
+  },
+  "u-lasagne": {
+    "status": "done",
+    "size": 785027
+  },
+  "u-meatloaf": {
+    "status": "done",
+    "size": 814498
+  },
+  "u-nudel-ofengemuese": {
+    "status": "done",
+    "size": 806885
+  },
+  "u-thai-shrimp-curry": {
+    "status": "done",
+    "size": 770838
+  },
+  "u-indisches-chicken-curry": {
+    "status": "done",
+    "size": 834217
+  },
+  "u-eier-senfsauce": {
+    "status": "done",
+    "size": 769559
+  },
+  "u-fischstaebchen": {
+    "status": "done",
+    "size": 787264
+  },
+  "u-chilli-con-carne": {
+    "status": "done",
+    "size": 884969
+  },
+  "u-chilli-without-carne": {
+    "status": "done",
+    "size": 860140
+  },
+  "u-braten": {
+    "status": "done",
+    "size": 907412
+  },
+  "u-frikadellen": {
+    "status": "done",
+    "size": 811338
+  },
+  "u-bratwurst": {
+    "status": "done",
+    "size": 756623
+  },
+  "u-asia-stirfry": {
+    "status": "done",
+    "size": 817298
+  },
+  "u-korean-gochujang-chicken": {
+    "status": "done",
+    "size": 834270
+  },
+  "u-korean-bulgogi": {
+    "status": "done",
+    "size": 806943
+  },
+  "u-korean-jjajangmyeon": {
+    "status": "done",
+    "size": 781177
+  },
+  "u-indian-fish": {
+    "status": "done",
+    "size": 808762
+  },
+  "u-risoni-tzaziki-chicken": {
+    "status": "done",
+    "size": 790374
+  },
+  "u-spaghetti-al-olio": {
+    "status": "done",
+    "size": 883009
+  },
+  "u-spaghetti-tomatosauce": {
+    "status": "done",
+    "size": 780162
+  },
+  "u-beef-stroganoff": {
+    "status": "done",
+    "size": 766916
+  },
+  "u-chicken-burger": {
+    "status": "done",
+    "size": 779841
+  },
+  "u-paprika-chicken": {
+    "status": "done",
+    "size": 846506
+  },
+  "u-hotdogs": {
+    "status": "done",
+    "size": 817657
+  },
+  "u-shrimp-gyoza": {
+    "status": "done",
+    "size": 804872
+  },
+  "u-mushroom-risotto": {
+    "status": "done",
+    "size": 826129
+  },
+  "u-shrimp-paella": {
+    "status": "done",
+    "size": 802341
+  },
+  "u-salmon-potatoes-veg": {
+    "status": "done",
+    "size": 803245
+  },
+  "u-veg-gyoza": {
+    "status": "done",
+    "size": 763072
+  },
+  "u-schnitti-potato-salad": {
+    "status": "done",
+    "size": 856354
+  },
+  "u-gulash": {
+    "status": "done",
+    "size": 845908
+  },
+  "u-beef-pie": {
+    "status": "done",
+    "size": 816279
+  },
+  "u-veg-pie": {
+    "status": "done",
+    "size": 848520
+  },
+  "u-chicken-pie": {
+    "status": "done",
+    "size": 782368
+  },
+  "u-bun-bo-vietnamese": {
+    "status": "done",
+    "size": 760869
+  },
+  "u-korean-japchae": {
+    "status": "done",
+    "size": 828725
+  },
+  "u-chicken-skewers-peanut": {
+    "status": "done",
+    "size": 793676
+  },
+  "u-chicken-burrito-bowl": {
+    "status": "done",
+    "size": 856501
+  },
+  "u-chicken-bharta": {
+    "status": "done",
+    "size": 830396
+  },
+  "u-noodles-salmon-dill": {
+    "status": "done",
+    "size": 785726
+  },
+  "x-chk-thai-larb-chicken-bowls": {
+    "status": "done",
+    "size": 838417
+  },
+  "x-veg-korean-bibim-soba-tempeh": {
+    "status": "done",
+    "size": 819608
+  },
+  "x-fish-med-tuna-white-bean-salad": {
+    "status": "done",
+    "size": 823570
+  },
+  "u-beef-burrito-bowl": {
+    "status": "done",
+    "size": 794636
+  },
+  "u-shrimp-fried-rice": {
+    "status": "done",
+    "size": 800592
+  },
+  "u-erdnussauce-mega-geil": {
+    "status": "done",
+    "size": 785447
+  },
+  "u-tagliatelle-emiliana": {
+    "status": "done",
+    "size": 773345
+  },
+  "u-gnocchi-brussel-bacon": {
+    "status": "done",
+    "size": 805438
+  },
+  "u-kartoffeleintopf": {
+    "status": "done",
+    "size": 763912
+  }
+}

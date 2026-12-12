@@ -1,5 +1,5 @@
 # Local personal state & uploads (stay private on your PC — sync via Google Drive!)
-data/
+/data/
 __pycache__/
 *.pyc
 .DS_Store

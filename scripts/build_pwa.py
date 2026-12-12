@@ -312,6 +312,7 @@ Write-Output $count
 
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # 1. Build docs/styles.css from static/styles.css + mobile iPhone PWA extensions
     base_css = (ROOT / "static" / "styles.css").read_text(encoding="utf-8")

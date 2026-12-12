@@ -83,10 +83,30 @@ window.LunchCraftSync = (() => {
     return copy;
   }
 
+  function validateUrl(url) {
+    const u = String(url || "").trim();
+    if (!u) return "Paste your Google Apps Script Web App URL first.";
+    if (u.includes("docs.google.com/spreadsheets")) {
+      return "That's the Google Sheet URL — paste the Apps Script Web App URL (ends in /exec) from Deploy -> Manage deployments.";
+    }
+    if (!u.startsWith("https://script.google.com/")) {
+      return "URL must start with https://script.google.com/macros/s/.../exec";
+    }
+    if (u.endsWith("/dev")) {
+      return "Use the production /exec Web App URL (not /dev).";
+    }
+    return null;
+  }
+
   async function pullRemote() {
     if (!isConfigured()) {
       emitStatus("local", "Local only");
       return { ok: false, reason: "not_configured" };
+    }
+    const urlErr = validateUrl(config.scriptUrl);
+    if (urlErr) {
+      emitStatus("error", "Check URL");
+      return { ok: false, error: urlErr };
     }
     if (!navigator.onLine) {
       emitStatus("offline", "Offline (saved locally)");
@@ -99,8 +119,21 @@ window.LunchCraftSync = (() => {
     try {
       const sep = config.scriptUrl.includes("?") ? "&" : "?";
       const url = `${config.scriptUrl}${sep}pin=${encodeURIComponent(config.pin)}&t=${Date.now()}`;
-      const res = await fetch(url, { method: "GET", cache: "no-store" });
-      const data = await res.json();
+      // IMPORTANT for iOS Safari + Google Apps Script:
+      // Do NOT pass cache: "no-store" (triggers CORS preflight OPTIONS which Apps Script rejects)
+      // and omit cookies so Safari ITP never blocks the 302 redirect to script.googleusercontent.com.
+      const res = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        credentials: "omit",
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (_) {
+        throw new Error("Apps Script returned HTML instead of JSON — check Deploy -> Who has access = 'Anyone'");
+      }
       if (!data.ok) {
         emitStatus("error", data.error || "Sync failed");
         isSyncing = false;
@@ -113,8 +146,8 @@ window.LunchCraftSync = (() => {
       // If local has unpushed offline changes, push them up instead of clobbering
       if (local && local._pendingPush) {
         isSyncing = false;
-        await pushRemote(local);
-        return { ok: true, action: "pushed_pending" };
+        const pushed = await pushRemote(local);
+        return pushed.ok ? { ok: true, action: "pushed_pending" } : pushed;
       }
 
       if (remote && (!local || (remote.updated_at || 0) > (local.updated_at || 0))) {
@@ -128,17 +161,21 @@ window.LunchCraftSync = (() => {
       // If remote is empty (brand-new Google Sheet!), seed it with our local state
       if (!remote && local) {
         isSyncing = false;
-        await pushRemote(local);
-        return { ok: true, action: "seeded_remote" };
+        const seeded = await pushRemote(local);
+        return seeded.ok ? { ok: true, action: "seeded_remote" } : seeded;
       }
 
       emitStatus("synced", "Synced with Drive");
       isSyncing = false;
       return { ok: true, action: "up_to_date" };
     } catch (err) {
+      const msg = String(err.message || err);
+      const friendly = /load failed|failed to fetch/i.test(msg)
+        ? "Could not reach Apps Script (Load failed). Check that the URL ends in /exec and Deploy -> Who has access is set to 'Anyone'."
+        : msg;
       emitStatus(navigator.onLine ? "error" : "offline", navigator.onLine ? "Sync error" : "Offline (saved locally)");
       isSyncing = false;
-      return { ok: false, error: String(err.message || err) };
+      return { ok: false, error: friendly };
     }
   }
 
@@ -154,6 +191,11 @@ window.LunchCraftSync = (() => {
       emitStatus("local", "Local only");
       return { ok: false, reason: "not_configured" };
     }
+    const urlErr = validateUrl(config.scriptUrl);
+    if (urlErr) {
+      emitStatus("error", "Check URL");
+      return { ok: false, error: urlErr };
+    }
     if (!navigator.onLine) {
       emitStatus("offline", "Offline (will sync later)");
       return { ok: false, reason: "offline" };
@@ -165,9 +207,11 @@ window.LunchCraftSync = (() => {
       const cleanState = { ...stamped };
       delete cleanState._pendingPush;
 
-      // Use text/plain to avoid CORS preflight OPTIONS block on Google Apps Script + iOS Safari!
+      // Use text/plain + omit credentials to avoid CORS preflight OPTIONS on Google Apps Script + iOS Safari!
       const res = await fetch(config.scriptUrl, {
         method: "POST",
+        redirect: "follow",
+        credentials: "omit",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           pin: config.pin,
@@ -176,7 +220,13 @@ window.LunchCraftSync = (() => {
           overview,
         }),
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (_) {
+        throw new Error("Apps Script returned HTML instead of JSON — check Deploy -> Who has access = 'Anyone'");
+      }
       if (!data.ok) {
         emitStatus("error", data.error || "Save failed");
         isSyncing = false;
@@ -187,9 +237,13 @@ window.LunchCraftSync = (() => {
       isSyncing = false;
       return { ok: true };
     } catch (err) {
+      const msg = String(err.message || err);
+      const friendly = /load failed|failed to fetch/i.test(msg)
+        ? "Save blocked by browser/Apps Script. Make sure Deploy -> Who has access is set to 'Anyone'."
+        : msg;
       emitStatus(navigator.onLine ? "error" : "offline", navigator.onLine ? "Save failed (retrying)" : "Offline (will sync later)");
       isSyncing = false;
-      return { ok: false, error: String(err.message || err) };
+      return { ok: false, error: friendly };
     }
   }
 

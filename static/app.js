@@ -593,9 +593,12 @@ function renderPlateSummaryCard(r, pt) {
         i.is_dry_grain && i.user_cooked
           ? `${fmtQty(i.user_cooked, "g")} cooked`
           : fmtQty(i.user_per_lunch, i.unit);
+      const drySub = i.is_dry_grain
+        ? `<span class="plate-sub">${esc(fmtQty(i.cook_total, i.unit))} dry (${pt.total_portions}×)</span>`
+        : `<span class="plate-sub">${esc(fmtQty(i.cook_total, i.unit))} total (${pt.total_portions}×)</span>`;
       return `
         <div class="plate-row">
-          <div class="plate-label">${esc(cap(i.name))}</div>
+          <div class="plate-label">${esc(cap(i.name))}${drySub}</div>
           <div class="plate-val partner">${esc(pVal)}</div>
           <div class="plate-val user">${esc(uVal)}</div>
         </div>`;
@@ -662,23 +665,13 @@ async function openRecipeDetail(recipeId) {
             ? `<span class="badge badge-partner">${esc(pt.partner_name)} only</span>`
             : i.for_person === "user"
             ? `<span class="badge badge-user">${esc(pt.user_name)} only</span>`
-            : i.plate_separately
-            ? `<span class="badge">Plate separately</span>`
             : "";
-        const pCell = i.is_dry_grain && i.partner_cooked
-          ? `${esc(fmtQty(i.partner_cooked, "g"))} cooked <span class="qty-sub">(${esc(fmtQty(i.partner_per_lunch, i.unit))} dry)</span>`
-          : esc(fmtQty(i.partner_per_lunch, i.unit));
-        const uCell = i.is_dry_grain && i.user_cooked
-          ? `${esc(fmtQty(i.user_cooked, "g"))} cooked <span class="qty-sub">(${esc(fmtQty(i.user_per_lunch, i.unit))} dry)</span>`
-          : esc(fmtQty(i.user_per_lunch, i.unit));
         const totCell = i.is_dry_grain && i.cook_total_cooked
           ? `${esc(fmtQty(i.cook_total, i.unit))} dry <span class="qty-sub">(~${esc(fmtQty(i.cook_total_cooked, "g"))} cooked)</span>`
           : esc(fmtQty(i.cook_total, i.unit));
         return `
           <tr>
             <td><strong>${esc(i.name)}</strong> ${tag}</td>
-            <td class="col-partner">${pCell}</td>
-            <td class="col-user">${uCell}</td>
             <td class="col-total">${totCell}</td>
           </tr>
         `;
@@ -730,14 +723,12 @@ async function openRecipeDetail(recipeId) {
       ${renderPlateSummaryCard(r, pt)}
 
       <div>
-        <h3 class="section-heading">⚖️ Ingredients (${pt.total_portions} portions = ${pt.days_per_dish} days)</h3>
+        <h3 class="section-heading">⚖️ Ingredients (${pt.total_portions} portions · ${pt.days_per_dish} days)</h3>
         <table class="portion-table">
           <thead>
             <tr>
               <th>Ingredient</th>
-              <th>${esc(pt.partner_name)} (1×)</th>
-              <th>${esc(pt.user_name)} (1×)</th>
-              <th>Cook Total (${pt.total_portions}×)</th>
+              <th class="col-total-head">Total (${pt.total_portions}×)</th>
             </tr>
           </thead>
           <tbody>${ingRows}</tbody>

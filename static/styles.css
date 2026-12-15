@@ -817,6 +817,7 @@ h1, h2, h3, h4, p {
 
 /* Unified Recipe Detail Plate Summary Card */
 .plate-summary-card {
+  flex-shrink: 0;
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -825,12 +826,20 @@ h1, h2, h3, h4, p {
 
 .plate-row {
   display: grid;
-  grid-template-columns: minmax(90px, 1.05fr) 1fr 1fr;
+  grid-template-columns: minmax(105px, 1.15fr) 1fr 1fr;
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
   border-top: 1px solid #eae4da;
   font-size: 0.9rem;
+}
+
+.plate-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 1px;
 }
 
 .plate-row-head {
@@ -1329,6 +1338,10 @@ input:focus, select:focus, textarea:focus {
   gap: 16px;
 }
 
+.modal-body > * {
+  flex-shrink: 0;
+}
+
 .modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -1370,7 +1383,13 @@ input:focus, select:focus, textarea:focus {
 }
 
 .portion-table .col-total {
+  text-align: right;
   font-weight: 750;
+  white-space: nowrap;
+}
+
+.portion-table th.col-total-head {
+  text-align: right;
 }
 
 .qty-sub {

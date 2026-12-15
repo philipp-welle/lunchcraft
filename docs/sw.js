@@ -1,14 +1,14 @@
 /* LunchCraft Offline-First Service Worker (GitHub Pages subpath-safe) */
 
-const CACHE_NAME = "lunchcraft-pwa-v5";
+const CACHE_NAME = "lunchcraft-pwa-v6";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=6",
   "./manifest.json",
-  "./js/engine.js",
-  "./js/sync.js",
-  "./js/app.js",
+  "./js/engine.js?v=6",
+  "./js/sync.js?v=6",
+  "./js/app.js?v=6",
   "./data/seed.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -17,7 +17,16 @@ const SHELL_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          SHELL_ASSETS.map((u) =>
+            fetch(u, { cache: "no-cache" }).then((res) => (res.ok ? cache.put(u, res) : null))
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -60,9 +69,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App shell & seed.json: network-first with instant offline cache fallback
+  // App shell & seed.json: network-first (bypassing HTTP cache) with instant offline fallback
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();

@@ -775,6 +775,9 @@ function renderPlateSummaryCard(r, pt) {
       </div>
       ${carbRows}
       ${splitProteinRow}
+      <button type="button" class="plate-copy-btn" data-copy-partner-lunch="${esc(r.id)}">
+        📋 Copy ${esc(pt.partner_name)}'s lunch (${pm.kcal} kcal)
+      </button>
     </div>
   `;
 }
@@ -989,6 +992,36 @@ function regenerateWithControls() {
   app.doc.grocery_need_this_week = [];
   commitChange(true);
   showToast("Fresh 3-lunch week generated!");
+}
+
+function copyTextToClipboard(text, successMsg) {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => showToast(successMsg))
+      .catch(() => fallbackCopyText(text, successMsg));
+  } else {
+    fallbackCopyText(text, successMsg);
+  }
+}
+
+function fallbackCopyText(text, successMsg) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (ok) {
+      showToast(successMsg);
+      return;
+    }
+  } catch (_) {}
+  prompt("Copy text:", text);
 }
 
 function copyGroceryToClipboard() {
@@ -1432,6 +1465,19 @@ function bindEvents() {
         openRecipeDetail(rid);
         showToast("Photo reset to default");
       }
+      return;
+    }
+
+    const copyPartnerBtn = e.target.closest("[data-copy-partner-lunch]");
+    if (copyPartnerBtn) {
+      const r = app.recipes.find((x) => x.id === copyPartnerBtn.dataset.copyPartnerLunch);
+      if (r) {
+        const pt = E.calculateDualPortions(r, app.doc.settings);
+        const pm = pt.partner_macros;
+        const summary = `${r.name} (${pt.partner_name}'s lunch)\n${pm.kcal} kcal · ${pm.protein_g}g protein · ${pm.carbs_g}g carbs · ${pm.fat_g}g fat · ${pm.fiber_g}g fiber`;
+        copyTextToClipboard(summary, `Copied ${pt.partner_name}'s lunch (${pm.kcal} kcal)!`);
+      }
+      return;
     }
   });
 

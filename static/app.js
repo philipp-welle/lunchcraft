@@ -734,6 +734,9 @@ function renderPlateSummaryCard(r, pt) {
       </div>
       ${carbRows}
       ${splitProteinRow}
+      <button type="button" class="plate-copy-btn" data-copy-partner-lunch="${esc(r.id)}">
+        📋 Copy ${esc(pt.partner_name)}'s lunch (${pm.kcal} kcal)
+      </button>
     </div>
   `;
 }
@@ -1292,6 +1295,22 @@ function bindEvents() {
         showToast(`Rated ${rating}★ — will be filtered out of future weeks!`);
       } else {
         showToast(`Rated ${rating}★!`);
+      }
+      return;
+    }
+
+    const copyPartnerBtn = e.target.closest("[data-copy-partner-lunch]");
+    if (copyPartnerBtn) {
+      const r = state.recipes.find((x) => x.id === copyPartnerBtn.dataset.copyPartnerLunch);
+      if (r && r.partner_macros) {
+        const pName = state.settings?.partner_name || "Cristina";
+        const pm = r.partner_macros;
+        const summary = `${r.name} (${pName}'s lunch)\n${pm.kcal} kcal · ${pm.protein_g}g protein · ${pm.carbs_g}g carbs · ${pm.fat_g}g fat · ${pm.fiber_g}g fiber`;
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast(`Copied ${pName}'s lunch (${pm.kcal} kcal)!`));
+        } else {
+          prompt("Copy lunch macros:", summary);
+        }
       }
       return;
     }

@@ -575,13 +575,77 @@ function closeModal(id) {
   document.getElementById(id).classList.add("hidden");
 }
 
+function renderPlateSummaryCard(r, pt) {
+  const pm = pt.partner_macros;
+  const um = pt.user_macros;
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+
+  const sepCarbs = (pt.ingredients || []).filter(
+    (i) => i.role === "carb" && i.plate_separately && (i.partner_per_lunch > 0 || i.user_per_lunch > 0)
+  );
+  const carbRows = sepCarbs
+    .map((i) => {
+      const pVal =
+        i.is_dry_grain && i.partner_cooked
+          ? `${fmtQty(i.partner_cooked, "g")} cooked`
+          : fmtQty(i.partner_per_lunch, i.unit);
+      const uVal =
+        i.is_dry_grain && i.user_cooked
+          ? `${fmtQty(i.user_cooked, "g")} cooked`
+          : fmtQty(i.user_per_lunch, i.unit);
+      return `
+        <div class="plate-row">
+          <div class="plate-label">${esc(cap(i.name))}</div>
+          <div class="plate-val partner">${esc(pVal)}</div>
+          <div class="plate-val user">${esc(uVal)}</div>
+        </div>`;
+    })
+    .join("");
+
+  let splitProteinRow = "";
+  if (r.steak_night) {
+    const pProt = (pt.ingredients || []).find((i) => i.for_person === "partner");
+    const uProt = (pt.ingredients || []).find((i) => i.for_person === "user");
+    if (pProt || uProt) {
+      const pTxt = pProt ? `${fmtQty(pProt.partner_per_lunch, pProt.unit)} ${pProt.name}` : "—";
+      const uTxt = uProt ? `${fmtQty(uProt.user_per_lunch, uProt.unit)} ${uProt.name}` : "—";
+      splitProteinRow = `
+        <div class="plate-row">
+          <div class="plate-label">Protein</div>
+          <div class="plate-val partner">${esc(pTxt)}</div>
+          <div class="plate-val user">${esc(uTxt)}</div>
+        </div>`;
+    }
+  }
+
+  return `
+    <div class="plate-summary-card">
+      <div class="plate-row plate-row-head">
+        <div class="plate-label">Per lunch</div>
+        <div class="plate-col-title partner">${esc(pt.partner_name)}</div>
+        <div class="plate-col-title user">${esc(pt.user_name)}</div>
+      </div>
+      <div class="plate-row plate-row-kcal">
+        <div class="plate-label">Calories</div>
+        <div class="plate-val plate-kcal partner">${pm.kcal} kcal</div>
+        <div class="plate-val plate-kcal user">${um.kcal} kcal</div>
+      </div>
+      <div class="plate-row">
+        <div class="plate-label">Pot split</div>
+        <div class="plate-val partner">~${pt.pot_split.partner_pct}%</div>
+        <div class="plate-val user">~${pt.pot_split.user_pct}%</div>
+      </div>
+      ${carbRows}
+      ${splitProteinRow}
+    </div>
+  `;
+}
+
 async function openRecipeDetail(recipeId) {
   try {
     const data = await api(`/api/recipes/${encodeURIComponent(recipeId)}`);
     const r = data.recipe;
     const pt = data.portions;
-    const pm = pt.partner_macros;
-    const um = pt.user_macros;
 
     document.getElementById("detail-badges").innerHTML = `
       ${sourceBadge(r)}
@@ -661,39 +725,9 @@ async function openRecipeDetail(recipeId) {
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <div id="detail-rating-wrap">${renderStars(r.id, r.rating)}</div>
-        <span class="muted" style="font-size:0.8rem">Rate 1–2★ to filter out of future weekly picks · click active star to clear</span>
-      </div>
+      <div id="detail-rating-wrap">${renderStars(r.id, r.rating)}</div>
 
-      <div class="dual-box">
-        <div class="person-box partner">
-          <div class="person-head">
-            <span>${esc(pt.partner_name)}'s Plate (1 Lunch)</span>
-            <span>${pm.kcal} kcal</span>
-          </div>
-          <div class="person-kcal">${pm.protein_g}g protein · ${pm.fiber_g}g fiber</div>
-          <div class="person-macros">
-            ${pm.carbs_g}g carbs · ${pm.fat_g}g fat · target ~${pt.partner_target.kcal} kcal
-          </div>
-        </div>
-
-        <div class="person-box user">
-          <div class="person-head">
-            <span>${esc(pt.user_name)}'s Plate (1 Lunch)</span>
-            <span>${um.kcal} kcal</span>
-          </div>
-          <div class="person-kcal">${um.protein_g}g protein · ${um.fiber_g}g fiber</div>
-          <div class="person-macros">
-            ${um.carbs_g}g carbs · ${um.fat_g}g fat · target ~${pt.user_target.kcal} kcal
-          </div>
-        </div>
-      </div>
-
-      <div class="callout callout-accent">
-        <strong>⚖️ How to Split &amp; Plate</strong>
-        <ul>${pt.plating_guide.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
-      </div>
+      ${renderPlateSummaryCard(r, pt)}
 
       <div>
         <h3 class="section-heading">⚖️ Ingredients (${pt.total_portions} portions = ${pt.days_per_dish} days)</h3>

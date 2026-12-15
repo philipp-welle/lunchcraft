@@ -156,6 +156,9 @@ function normalizeDoc(raw) {
     ...(raw?.settings || {}),
     partner_target: { ...E.DEFAULT_SETTINGS.partner_target, ...(raw?.settings?.partner_target || {}) },
     user_target: { ...E.DEFAULT_SETTINGS.user_target, ...(raw?.settings?.user_target || {}) },
+    pantry_staples: Array.isArray(raw?.settings?.pantry_staples)
+      ? raw.settings.pantry_staples.map(E.normalizePantryName).filter(Boolean)
+      : [...E.DEFAULT_PANTRY_STAPLES],
   };
   if (String(mergedSettings.user_name || "").trim().toLowerCase() === "you") {
     mergedSettings.user_name = "Phil";
@@ -166,6 +169,7 @@ function normalizeDoc(raw) {
     history: Array.isArray(raw?.history) ? raw.history : [],
     grocery_checked: Array.isArray(raw?.grocery_checked) ? raw.grocery_checked : [],
     grocery_extras: Array.isArray(raw?.grocery_extras) ? raw.grocery_extras : [],
+    grocery_need_this_week: Array.isArray(raw?.grocery_need_this_week) ? raw.grocery_need_this_week : [],
     overrides: raw?.overrides && typeof raw.overrides === "object" ? raw.overrides : {},
     custom_recipes: Array.isArray(raw?.custom_recipes) ? raw.custom_recipes : [],
     deleted_ids: Array.isArray(raw?.deleted_ids) ? raw.deleted_ids : [],
@@ -244,7 +248,8 @@ function recomputeViews() {
     weekRecipes,
     app.doc.settings,
     app.doc.grocery_checked,
-    app.doc.grocery_extras
+    app.doc.grocery_extras,
+    app.doc.grocery_need_this_week
   );
 }
 
@@ -396,12 +401,11 @@ function renderGrocery() {
 
   const wrap = document.getElementById("grocery-aisles");
   if (!g.aisles.length) {
-    wrap.innerHTML = `<div class="card empty-state">No grocery items yet.</div>`;
-    return;
-  }
-  wrap.innerHTML = g.aisles
-    .map(
-      (aisle) => `
+    wrap.innerHTML = `<div class="card empty-state">All items are already in your pantry! Check the drawer below if you're running low.</div>`;
+  } else {
+    wrap.innerHTML = g.aisles
+      .map(
+        (aisle) => `
       <div class="card aisle-card">
         <div class="aisle-title">
           <span>${esc(aisle.aisle)}</span>
@@ -411,24 +415,80 @@ function renderGrocery() {
           ${aisle.items
             .map(
               (item) => `
-            <label class="grocery-item ${item.checked ? "checked" : ""}">
-              <input type="checkbox" data-grocery-key="${esc(item.key)}" ${item.checked ? "checked" : ""} />
-              <div class="gi-main">
-                <div>
-                  <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
-                  <span>${esc(item.name)}</span>
-                  ${item.person_note ? `<span class="badge badge-accent" style="margin-left:5px">${esc(item.person_note)}</span>` : ""}
+            <div class="grocery-item ${item.checked ? "checked" : ""}">
+              <label class="gi-check-wrap">
+                <input type="checkbox" data-grocery-key="${esc(item.key)}" ${item.checked ? "checked" : ""} />
+                <div class="gi-main">
+                  <div>
+                    <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
+                    <span>${esc(item.name)}</span>
+                    ${item.person_note ? `<span class="badge badge-accent" style="margin-left:5px">${esc(item.person_note)}</span>` : ""}
+                    ${item.from_pantry ? `<span class="badge badge-green" style="margin-left:5px">Restock</span>` : ""}
+                  </div>
+                  <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
                 </div>
-                <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
-              </div>
-              ${item.extra ? `<button type="button" class="icon-btn" style="width:26px;height:26px;font-size:0.75rem" data-remove-extra="${esc(item.key)}">✕</button>` : ""}
-            </label>`
+              </label>
+              ${
+                item.extra
+                  ? `<button type="button" class="icon-btn" style="width:26px;height:26px;font-size:0.75rem" data-remove-extra="${esc(item.key)}" title="Remove">✕</button>`
+                  : item.from_pantry
+                  ? `<button type="button" class="gi-pantry-btn" data-pantry-unneed="${esc(item.canonical)}" title="Move back to Pantry (have enough)">🏠</button>`
+                  : `<button type="button" class="gi-pantry-btn" data-pantry-add="${esc(item.canonical)}" title="Always at home (move to Pantry)">🏠</button>`
+              }
+            </div>`
             )
             .join("")}
         </div>
       </div>`
-    )
-    .join("");
+      )
+      .join("");
+  }
+
+  const pantryWrap = document.getElementById("grocery-pantry");
+  if (!pantryWrap) return;
+  const pItems = g.pantry_items || [];
+  if (!pItems.length) {
+    pantryWrap.innerHTML = "";
+    return;
+  }
+  const wasOpen = Boolean(document.getElementById("pantry-drawer-details")?.open || app.pantryDrawerOpen);
+  pantryWrap.innerHTML = `
+    <details class="card pantry-drawer" id="pantry-drawer-details" ${wasOpen ? "open" : ""}>
+      <summary class="pantry-drawer-summary">
+        <span class="pantry-drawer-title">
+          <span class="pantry-drawer-chev">▶</span>
+          <span>🏠 At Home (${pItems.length} ${pItems.length === 1 ? "staple" : "staples"} — check if low)</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" data-open-pantry-settings="1">Manage</button>
+      </summary>
+      <div class="pantry-drawer-list">
+        ${pItems
+          .map(
+            (item) => `
+          <div class="pantry-row">
+            <div class="gi-main">
+              <div>
+                <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
+                <span>${esc(item.name)}</span>
+              </div>
+              <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
+            </div>
+            <div class="pantry-row-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-pantry-need="${esc(item.canonical)}">+ Need</button>
+              <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:0.75rem" data-pantry-remove="${esc(item.canonical)}" title="Remove from Pantry Staples">✕</button>
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>
+    </details>
+  `;
+  const detailsEl = document.getElementById("pantry-drawer-details");
+  if (detailsEl) {
+    detailsEl.addEventListener("toggle", () => {
+      app.pantryDrawerOpen = detailsEl.open;
+    });
+  }
 }
 
 function renderRecipes() {
@@ -600,6 +660,46 @@ function syncSettingsForm() {
   const sc = Sync.getConfig();
   document.getElementById("sync-url").value = sc.scriptUrl || "";
   document.getElementById("sync-pin").value = sc.pin || "";
+  renderPantryManager();
+}
+
+function titleCase(str) {
+  return String(str || "").replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function renderPantryManager() {
+  const wrap = document.getElementById("pantry-chips");
+  if (!wrap) return;
+  const staples = [...new Set((app.doc.settings.pantry_staples || []).map(E.normalizePantryName).filter(Boolean))].sort();
+  if (!staples.length) {
+    wrap.innerHTML = `<span class="muted" style="font-size:0.84rem">No staples set yet — add items above or tap 🏠 on any grocery item.</span>`;
+  } else {
+    wrap.innerHTML = staples
+      .map(
+        (name) => `
+      <span class="pantry-chip">
+        <span>${esc(titleCase(name))}</span>
+        <button type="button" class="pantry-chip-del" data-pantry-remove="${esc(name)}" aria-label="Remove ${esc(name)}">✕</button>
+      </span>`
+      )
+      .join("");
+  }
+
+  const dl = document.getElementById("pantry-suggestions");
+  if (dl) {
+    const stapleSet = new Set(staples);
+    const catalogNames = new Set();
+    for (const r of app.recipes) {
+      for (const ing of r.ingredients || []) {
+        const norm = E.normalizePantryName(ing.name);
+        if (norm && !stapleSet.has(norm)) catalogNames.add(norm);
+      }
+    }
+    dl.innerHTML = [...catalogNames]
+      .sort()
+      .map((n) => `<option value="${esc(titleCase(n))}"></option>`)
+      .join("");
+  }
 }
 
 // -------------------- Modals --------------------
@@ -886,6 +986,7 @@ function regenerateWithControls() {
   }
   app.doc.current_week = E.generateWeeklyRefs(app.recipes, app.doc.settings, app.doc.history, lockedSlots, excludeIds);
   app.doc.grocery_checked = [];
+  app.doc.grocery_need_this_week = [];
   commitChange(true);
   showToast("Fresh 3-lunch week generated!");
 }
@@ -1121,9 +1222,37 @@ function bindEvents() {
   });
 
   document.getElementById("btn-reset-settings").addEventListener("click", () => {
-    app.doc.settings = { ...E.DEFAULT_SETTINGS, partner_target: { ...E.DEFAULT_SETTINGS.partner_target }, user_target: { ...E.DEFAULT_SETTINGS.user_target } };
+    const keepPantry = [...(app.doc.settings.pantry_staples || E.DEFAULT_PANTRY_STAPLES)];
+    app.doc.settings = {
+      ...E.DEFAULT_SETTINGS,
+      partner_target: { ...E.DEFAULT_SETTINGS.partner_target },
+      user_target: { ...E.DEFAULT_SETTINGS.user_target },
+      pantry_staples: keepPantry,
+    };
     commitChange(true);
     showToast("Settings reset to defaults");
+  });
+
+  // Pantry staples manager
+  document.getElementById("form-add-pantry").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("pantry-add-input");
+    const norm = E.normalizePantryName(input.value);
+    if (!norm) return;
+    const set = new Set((app.doc.settings.pantry_staples || []).map(E.normalizePantryName).filter(Boolean));
+    set.add(norm);
+    app.doc.settings.pantry_staples = [...set].sort();
+    app.doc.grocery_need_this_week = (app.doc.grocery_need_this_week || []).filter((x) => E.normalizePantryName(x) !== norm);
+    input.value = "";
+    commitChange(true);
+    showToast(`Added ${titleCase(norm)} to Pantry Staples`);
+  });
+
+  document.getElementById("btn-reset-pantry").addEventListener("click", () => {
+    app.doc.settings.pantry_staples = [...E.DEFAULT_PANTRY_STAPLES];
+    app.doc.grocery_need_this_week = [];
+    commitChange(true);
+    showToast("Pantry staples reset to defaults");
   });
 
   // Delegated click handler
@@ -1189,6 +1318,67 @@ function bindEvents() {
     if (remExtra) {
       app.doc.grocery_extras = app.doc.grocery_extras.filter((x) => x.key !== remExtra.dataset.removeExtra);
       return commitChange(true);
+    }
+
+    const openPantrySettings = e.target.closest("[data-open-pantry-settings]");
+    if (openPantrySettings) {
+      e.preventDefault();
+      switchTab("settings");
+      const card = document.getElementById("pantry-settings-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const pantryAdd = e.target.closest("[data-pantry-add]");
+    if (pantryAdd) {
+      const norm = E.normalizePantryName(pantryAdd.dataset.pantryAdd);
+      if (norm) {
+        const set = new Set((app.doc.settings.pantry_staples || []).map(E.normalizePantryName).filter(Boolean));
+        set.add(norm);
+        app.doc.settings.pantry_staples = [...set].sort();
+        app.doc.grocery_need_this_week = (app.doc.grocery_need_this_week || []).filter((x) => E.normalizePantryName(x) !== norm);
+        commitChange(true);
+        showToast(`Moved ${titleCase(norm)} to Pantry Staples`);
+      }
+      return;
+    }
+
+    const pantryNeed = e.target.closest("[data-pantry-need]");
+    if (pantryNeed) {
+      const norm = E.normalizePantryName(pantryNeed.dataset.pantryNeed);
+      if (norm) {
+        const set = new Set((app.doc.grocery_need_this_week || []).map(E.normalizePantryName).filter(Boolean));
+        set.add(norm);
+        app.doc.grocery_need_this_week = [...set].sort();
+        commitChange(true);
+        showToast(`Added ${titleCase(norm)} to this week's buy list`);
+      }
+      return;
+    }
+
+    const pantryUnneed = e.target.closest("[data-pantry-unneed]");
+    if (pantryUnneed) {
+      const norm = E.normalizePantryName(pantryUnneed.dataset.pantryUnneed);
+      if (norm) {
+        app.doc.grocery_need_this_week = (app.doc.grocery_need_this_week || []).filter((x) => E.normalizePantryName(x) !== norm);
+        commitChange(true);
+        showToast(`Tucked ${titleCase(norm)} back into Pantry`);
+      }
+      return;
+    }
+
+    const pantryRem = e.target.closest("[data-pantry-remove]");
+    if (pantryRem) {
+      const norm = E.normalizePantryName(pantryRem.dataset.pantryRemove);
+      if (norm) {
+        app.doc.settings.pantry_staples = (app.doc.settings.pantry_staples || []).filter(
+          (x) => E.normalizePantryName(x) !== norm
+        );
+        app.doc.grocery_need_this_week = (app.doc.grocery_need_this_week || []).filter((x) => E.normalizePantryName(x) !== norm);
+        commitChange(true);
+        showToast(`Removed ${titleCase(norm)} from Pantry Staples`);
+      }
+      return;
     }
 
     const histLoad = e.target.closest("[data-history-load]");

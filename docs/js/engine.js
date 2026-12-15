@@ -67,6 +67,42 @@ window.LunchCraftEngine = (() => {
     rice: "basmati rice",
   };
 
+  const PANTRY_ALIASES = {
+    ...MERGE_ALIASES,
+    gochujang: "gochujang paste",
+    gojujang: "gochujang paste",
+    "maple sirup": "maple syrup",
+    lemonjuice: "lemon juice",
+  };
+
+  const DEFAULT_PANTRY_STAPLES = [
+    "balsamic vinegar",
+    "basmati rice",
+    "coconut sugar",
+    "coriander",
+    "curry leaves",
+    "dill",
+    "gochujang paste",
+    "honey",
+    "lemon juice",
+    "maple syrup",
+    "milk",
+    "olive oil",
+    "parsley",
+    "rice vinegar",
+    "rosemary",
+    "soy sauce",
+    "spices",
+    "sugar",
+    "thai basil",
+    "vinegar",
+  ];
+
+  function normalizePantryName(name) {
+    const clean = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    return PANTRY_ALIASES[clean] || clean;
+  }
+
   const DEFAULT_SETTINGS = {
     user_name: "Phil",
     partner_name: "Cristina",
@@ -82,6 +118,7 @@ window.LunchCraftEngine = (() => {
     packable_only: false,
     health_priority: "high",
     exclude_max_rating: 2,
+    pantry_staples: [...DEFAULT_PANTRY_STAPLES],
   };
 
   let NUTRITION_TABLE = {};
@@ -612,8 +649,13 @@ window.LunchCraftEngine = (() => {
     });
   }
 
-  function buildGroceryList(weekRecipes, settings, checkedKeys = [], extraItems = []) {
+  function buildGroceryList(weekRecipes, settings, checkedKeys = [], extraItems = [], needThisWeek = []) {
     const checked = new Set(checkedKeys || []);
+    const rawStaples = Array.isArray(settings?.pantry_staples)
+      ? settings.pantry_staples
+      : DEFAULT_PANTRY_STAPLES;
+    const pantrySet = new Set(rawStaples.map(normalizePantryName).filter(Boolean));
+    const needSet = new Set((needThisWeek || []).map(normalizePantryName).filter(Boolean));
     const agg = {};
 
     for (const recipe of weekRecipes) {
@@ -628,6 +670,7 @@ window.LunchCraftEngine = (() => {
         if (!agg[key]) {
           agg[key] = {
             key,
+            canonical,
             name: canonical.replace(/\b\w/g, (ch) => ch.toUpperCase()),
             amount: 0,
             unit,
@@ -644,6 +687,7 @@ window.LunchCraftEngine = (() => {
     }
 
     const byAisle = {};
+    const pantryItems = [];
     const pushItem = (aisle, item) => {
       if (!byAisle[aisle]) byAisle[aisle] = [];
       byAisle[aisle].push(item);
@@ -651,29 +695,45 @@ window.LunchCraftEngine = (() => {
 
     for (const entry of Object.values(agg)) {
       const notes = [...entry.personNotes];
-      pushItem(entry.aisle, {
+      const normPantry = normalizePantryName(entry.canonical);
+      const isStaple = pantrySet.has(normPantry);
+      const fromPantry = isStaple && needSet.has(normPantry);
+      const payload = {
         key: entry.key,
+        canonical: normPantry,
         name: entry.name,
         amount: roundKitchen(entry.amount, entry.unit),
         unit: entry.unit,
+        aisle: entry.aisle,
         dishes: entry.dishes,
         person_note: notes.length === 1 ? `(${notes[0]} only)` : "",
         checked: checked.has(entry.key),
         extra: false,
-      });
+        is_pantry: isStaple,
+        from_pantry: fromPantry,
+      };
+      if (isStaple && !fromPantry) {
+        pantryItems.push(payload);
+      } else {
+        pushItem(entry.aisle, payload);
+      }
     }
 
     for (const ex of extraItems || []) {
       const exKey = ex.key || `extra|${String(ex.name || "").toLowerCase()}`;
       pushItem(ex.aisle || "Pantry & Grains", {
         key: exKey,
+        canonical: normalizePantryName(ex.name || ""),
         name: ex.name || "",
         amount: Number(ex.amount || 1),
         unit: ex.unit || "pcs",
+        aisle: ex.aisle || "Pantry & Grains",
         dishes: ["Extra"],
         person_note: "",
         checked: checked.has(exKey),
         extra: true,
+        is_pantry: false,
+        from_pantry: false,
       });
     }
 
@@ -691,11 +751,14 @@ window.LunchCraftEngine = (() => {
       }
     }
 
+    pantryItems.sort((x, y) => x.name.localeCompare(y.name));
     const totalItems = aisles.reduce((acc, a) => acc + a.items.length, 0);
     const checkedCount = aisles.reduce((acc, a) => acc + a.items.filter((i) => i.checked).length, 0);
 
     return {
       aisles,
+      pantry_items: pantryItems,
+      pantry_count: pantryItems.length,
       total_items: totalItems,
       checked_count: checkedCount,
       dishes: weekRecipes.map((r) => r.name),
@@ -726,8 +789,10 @@ window.LunchCraftEngine = (() => {
 
   return {
     DEFAULT_SETTINGS,
+    DEFAULT_PANTRY_STAPLES,
     SLOT_LABELS,
     AISLE_ORDER,
+    normalizePantryName,
     initNutrition,
     recipeSlot,
     parseIngredientsText,

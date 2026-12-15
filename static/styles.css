@@ -1095,10 +1095,152 @@ input:focus, select:focus, textarea:focus {
   margin-right: 4px;
 }
 
+.gi-check-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  cursor: pointer;
+}
+
 .gi-dishes {
   font-size: 0.75rem;
   color: var(--muted);
   margin-top: 2px;
+}
+
+.gi-pantry-btn {
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.88rem;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.gi-pantry-btn:hover {
+  opacity: 1;
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+/* Pantry Staples Drawer (Grocery Tab) */
+.pantry-drawer {
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.pantry-drawer-summary {
+  list-style: none;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-soft);
+  user-select: none;
+}
+
+.pantry-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pantry-drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pantry-drawer-chev {
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+}
+
+.pantry-drawer[open] .pantry-drawer-chev {
+  transform: rotate(90deg);
+}
+
+.pantry-drawer-list {
+  padding: 6px 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pantry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1ede5;
+  font-size: 0.87rem;
+}
+
+.pantry-row:last-child {
+  border-bottom: none;
+}
+
+.pantry-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Pantry Manager (Settings Tab) */
+.pantry-add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pantry-add-form input[type="text"] {
+  flex: 1 1 220px;
+}
+
+.pantry-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.pantry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pantry-chip-del {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.pantry-chip-del:hover {
+  color: var(--danger);
 }
 
 /* Recipe Book */

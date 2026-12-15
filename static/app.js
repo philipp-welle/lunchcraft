@@ -315,13 +315,11 @@ function renderGrocery() {
 
   const wrap = document.getElementById("grocery-aisles");
   if (!g.aisles.length) {
-    wrap.innerHTML = `<div class="card empty-state">No grocery items yet.</div>`;
-    return;
-  }
-
-  wrap.innerHTML = g.aisles
-    .map(
-      (aisle) => `
+    wrap.innerHTML = `<div class="card empty-state">All items are already in your pantry! Check the drawer below if you're running low.</div>`;
+  } else {
+    wrap.innerHTML = g.aisles
+      .map(
+        (aisle) => `
       <div class="card aisle-card">
         <div class="aisle-title">
           <span>${esc(aisle.aisle)}</span>
@@ -332,16 +330,25 @@ function renderGrocery() {
             .map(
               (item) => `
             <div class="grocery-item ${item.checked ? "checked" : ""}">
-              <input type="checkbox" data-grocery-key="${esc(item.key)}" ${item.checked ? "checked" : ""} />
-              <div class="gi-main">
-                <div>
-                  <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
-                  <span>${esc(item.name)}</span>
-                  ${item.person_note ? `<span class="badge badge-accent" style="margin-left:5px">${esc(item.person_note)}</span>` : ""}
+              <label class="gi-check-wrap">
+                <input type="checkbox" data-grocery-key="${esc(item.key)}" ${item.checked ? "checked" : ""} />
+                <div class="gi-main">
+                  <div>
+                    <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
+                    <span>${esc(item.name)}</span>
+                    ${item.person_note ? `<span class="badge badge-accent" style="margin-left:5px">${esc(item.person_note)}</span>` : ""}
+                    ${item.from_pantry ? `<span class="badge badge-green" style="margin-left:5px">Restock</span>` : ""}
+                  </div>
+                  <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
                 </div>
-                <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
-              </div>
-              ${item.extra ? `<button class="icon-btn" style="width:26px;height:26px;font-size:0.75rem" data-remove-extra="${esc(item.key)}" title="Remove">✕</button>` : ""}
+              </label>
+              ${
+                item.extra
+                  ? `<button type="button" class="icon-btn" style="width:26px;height:26px;font-size:0.75rem" data-remove-extra="${esc(item.key)}" title="Remove">✕</button>`
+                  : item.from_pantry
+                  ? `<button type="button" class="gi-pantry-btn" data-pantry-unneed="${esc(item.canonical)}" title="Move back to Pantry (have enough)">🏠</button>`
+                  : `<button type="button" class="gi-pantry-btn" data-pantry-add="${esc(item.canonical)}" title="Always at home (move to Pantry)">🏠</button>`
+              }
             </div>
           `
             )
@@ -349,8 +356,55 @@ function renderGrocery() {
         </div>
       </div>
     `
-    )
-    .join("");
+      )
+      .join("");
+  }
+
+  const pantryWrap = document.getElementById("grocery-pantry");
+  if (!pantryWrap) return;
+  const pItems = g.pantry_items || [];
+  if (!pItems.length) {
+    pantryWrap.innerHTML = "";
+    return;
+  }
+  const wasOpen = Boolean(document.getElementById("pantry-drawer-details")?.open || state.pantryDrawerOpen);
+  pantryWrap.innerHTML = `
+    <details class="card pantry-drawer" id="pantry-drawer-details" ${wasOpen ? "open" : ""}>
+      <summary class="pantry-drawer-summary">
+        <span class="pantry-drawer-title">
+          <span class="pantry-drawer-chev">▶</span>
+          <span>🏠 At Home (${pItems.length} ${pItems.length === 1 ? "staple" : "staples"} — check if low)</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" data-open-pantry-settings="1">Manage</button>
+      </summary>
+      <div class="pantry-drawer-list">
+        ${pItems
+          .map(
+            (item) => `
+          <div class="pantry-row">
+            <div class="gi-main">
+              <div>
+                <span class="gi-qty">${esc(fmtQty(item.amount, item.unit))}</span>
+                <span>${esc(item.name)}</span>
+              </div>
+              <div class="gi-dishes">${esc(item.dishes.join(" + "))}</div>
+            </div>
+            <div class="pantry-row-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-pantry-need="${esc(item.canonical)}">+ Need</button>
+              <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:0.75rem" data-pantry-remove="${esc(item.canonical)}" title="Remove from Pantry Staples">✕</button>
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>
+    </details>
+  `;
+  const detailsEl = document.getElementById("pantry-drawer-details");
+  if (detailsEl) {
+    detailsEl.addEventListener("toggle", () => {
+      state.pantryDrawerOpen = detailsEl.open;
+    });
+  }
 }
 
 // -------------------- Tab 3: Recipe Book --------------------
@@ -564,6 +618,46 @@ function syncSettingsForm() {
   document.getElementById("set-cooldown").value = s.repeat_cooldown_weeks;
   document.getElementById("set-health-prio").value = s.health_priority || "high";
   document.getElementById("set-exclude-rating").value = String(s.exclude_max_rating ?? 2);
+  renderPantryManager();
+}
+
+function titleCase(str) {
+  return String(str || "").replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function renderPantryManager() {
+  const wrap = document.getElementById("pantry-chips");
+  if (!wrap || !state.settings) return;
+  const staples = [...new Set((state.settings.pantry_staples || []).map((x) => String(x || "").trim().toLowerCase()).filter(Boolean))].sort();
+  if (!staples.length) {
+    wrap.innerHTML = `<span class="muted" style="font-size:0.84rem">No staples set yet — add items above or tap 🏠 on any grocery item.</span>`;
+  } else {
+    wrap.innerHTML = staples
+      .map(
+        (name) => `
+      <span class="pantry-chip">
+        <span>${esc(titleCase(name))}</span>
+        <button type="button" class="pantry-chip-del" data-pantry-remove="${esc(name)}" aria-label="Remove ${esc(name)}">✕</button>
+      </span>`
+      )
+      .join("");
+  }
+
+  const dl = document.getElementById("pantry-suggestions");
+  if (dl) {
+    const stapleSet = new Set(staples);
+    const catalogNames = new Set();
+    for (const r of state.recipes) {
+      for (const ing of r.ingredients || []) {
+        const norm = String(ing.name || "").trim().toLowerCase();
+        if (norm && !stapleSet.has(norm)) catalogNames.add(norm);
+      }
+    }
+    dl.innerHTML = [...catalogNames]
+      .sort()
+      .map((n) => `<option value="${esc(titleCase(n))}"></option>`)
+      .join("");
+  }
 }
 
 // -------------------- Modals --------------------
@@ -1085,6 +1179,33 @@ function bindEvents() {
     showToast("Settings reset to defaults");
   });
 
+  document.getElementById("form-add-pantry").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("pantry-add-input");
+    const name = input.value.trim();
+    if (!name) return;
+    const data = await api("/api/grocery/pantry", {
+      method: "POST",
+      body: JSON.stringify({ action: "add_staple", name }),
+    });
+    state.settings = data.settings;
+    state.grocery = data.grocery;
+    input.value = "";
+    renderAll();
+    showToast(`Added ${titleCase(name)} to Pantry Staples`);
+  });
+
+  document.getElementById("btn-reset-pantry").addEventListener("click", async () => {
+    const data = await api("/api/grocery/pantry", {
+      method: "POST",
+      body: JSON.stringify({ action: "reset_defaults" }),
+    });
+    state.settings = data.settings;
+    state.grocery = data.grocery;
+    renderAll();
+    showToast("Pantry staples reset to defaults");
+  });
+
   // Delegated click & change handlers
   document.addEventListener("click", async (e) => {
     const closeBtn = e.target.closest("[data-close]");
@@ -1183,6 +1304,71 @@ function bindEvents() {
       });
       state.grocery = data.grocery;
       renderAll();
+      return;
+    }
+
+    const openPantrySettings = e.target.closest("[data-open-pantry-settings]");
+    if (openPantrySettings) {
+      e.preventDefault();
+      switchTab("settings");
+      const card = document.getElementById("pantry-settings-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const pantryAdd = e.target.closest("[data-pantry-add]");
+    if (pantryAdd) {
+      const name = pantryAdd.dataset.pantryAdd;
+      const data = await api("/api/grocery/pantry", {
+        method: "POST",
+        body: JSON.stringify({ action: "add_staple", name }),
+      });
+      state.settings = data.settings;
+      state.grocery = data.grocery;
+      renderAll();
+      showToast(`Moved ${titleCase(name)} to Pantry Staples`);
+      return;
+    }
+
+    const pantryNeed = e.target.closest("[data-pantry-need]");
+    if (pantryNeed) {
+      const name = pantryNeed.dataset.pantryNeed;
+      const data = await api("/api/grocery/pantry", {
+        method: "POST",
+        body: JSON.stringify({ action: "need_this_week", name, needed: true }),
+      });
+      state.settings = data.settings;
+      state.grocery = data.grocery;
+      renderAll();
+      showToast(`Added ${titleCase(name)} to this week's buy list`);
+      return;
+    }
+
+    const pantryUnneed = e.target.closest("[data-pantry-unneed]");
+    if (pantryUnneed) {
+      const name = pantryUnneed.dataset.pantryUnneed;
+      const data = await api("/api/grocery/pantry", {
+        method: "POST",
+        body: JSON.stringify({ action: "need_this_week", name, needed: false }),
+      });
+      state.settings = data.settings;
+      state.grocery = data.grocery;
+      renderAll();
+      showToast(`Tucked ${titleCase(name)} back into Pantry`);
+      return;
+    }
+
+    const pantryRem = e.target.closest("[data-pantry-remove]");
+    if (pantryRem) {
+      const name = pantryRem.dataset.pantryRemove;
+      const data = await api("/api/grocery/pantry", {
+        method: "POST",
+        body: JSON.stringify({ action: "remove_staple", name }),
+      });
+      state.settings = data.settings;
+      state.grocery = data.grocery;
+      renderAll();
+      showToast(`Removed ${titleCase(name)} from Pantry Staples`);
       return;
     }
 

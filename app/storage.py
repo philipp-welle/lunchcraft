@@ -36,6 +36,7 @@ class StateStore:
                 "history": [],  # list of {id, date, label, recipe_ids, recipe_names, notes}
                 "grocery_checked": [],
                 "grocery_extras": [],
+                "grocery_need_this_week": [],
             }
             self._save_dict(state)
             return state
@@ -100,6 +101,7 @@ class StateStore:
         state.setdefault("history", [])
         state.setdefault("grocery_checked", [])
         state.setdefault("grocery_extras", [])
+        state.setdefault("grocery_need_this_week", [])
         return state
 
     def _save_dict(self, data: dict[str, Any]) -> None:
@@ -194,3 +196,11 @@ class StateStore:
         self._state["grocery_extras"] = extras
         self.save()
         return self.get_grocery_extras()
+
+    def get_grocery_need_this_week(self) -> list[str]:
+        return list(self._state.get("grocery_need_this_week", []))
+
+    def set_grocery_need_this_week(self, names: list[str]) -> list[str]:
+        self._state["grocery_need_this_week"] = sorted(set(names))
+        self.save()
+        return self.get_grocery_need_this_week()

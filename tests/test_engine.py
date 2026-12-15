@@ -310,6 +310,28 @@ class TestHTTPServerAPI(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(regen["week"]["steak_night_active"])
 
+        # Pantry Staples: default list includes herbs/oils/rice & excludes garlic/onion
+        status, boot2 = self._req("/api/bootstrap")
+        staples = set(boot2["settings"]["pantry_staples"])
+        for expected in ("olive oil", "basmati rice", "coriander", "parsley", "dill", "rosemary", "thai basil", "curry leaves", "milk", "gochujang paste", "lemon juice", "maple syrup", "sugar", "honey", "soy sauce"):
+            self.assertIn(expected, staples)
+        self.assertNotIn("garlic", staples)
+        self.assertNotIn("onion", staples)
+
+        # Mark an active grocery item as a staple, then pull it back with need_this_week
+        active_items = [i for a in boot2["grocery"]["aisles"] for i in a["items"] if not i["extra"]]
+        self.assertTrue(active_items)
+        target_name = active_items[0]["canonical"]
+        status, p1 = self._req("/api/grocery/pantry", "POST", {"action": "add_staple", "name": target_name})
+        self.assertEqual(status, 200)
+        self.assertIn(target_name, [i["canonical"] for i in p1["grocery"]["pantry_items"]])
+        self.assertNotIn(target_name, [i["canonical"] for a in p1["grocery"]["aisles"] for i in a["items"]])
+
+        status, p2 = self._req("/api/grocery/pantry", "POST", {"action": "need_this_week", "name": target_name, "needed": True})
+        self.assertEqual(status, 200)
+        restocked = [i for a in p2["grocery"]["aisles"] for i in a["items"] if i["canonical"] == target_name]
+        self.assertTrue(restocked and restocked[0]["from_pantry"])
+
 
 class TestPWABundle(unittest.TestCase):
     def test_docs_pwa_bundle_integrity(self) -> None:

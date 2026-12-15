@@ -25,8 +25,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from app.grocery import build_grocery_list
-from app.models import Recipe
+from app.grocery import build_grocery_list, normalize_pantry_name
+from app.models import DEFAULT_PANTRY_STAPLES, Recipe
 from app.nutrition_db import make_ingredient
 from app.portion_engine import calculate_dual_portions
 from app.recipe_steps import generate_fallback_steps
@@ -130,6 +130,7 @@ class CookingAppService:
             settings=self.store.get_settings(),
             checked_keys=self.store.get_grocery_checked(),
             extra_items=self.store.get_grocery_extras(),
+            need_this_week=self.store.get_grocery_need_this_week(),
         )
 
     def bootstrap(self) -> dict[str, Any]:
@@ -214,6 +215,7 @@ class CookingAppService:
             for s in plan["slots"]:
                 self._with_image_version(s["recipe"])
             self.store.set_grocery_checked([])
+            self.store.set_grocery_need_this_week([])
             grocery = self._build_current_grocery(plan)
             return {"week": plan, "grocery": grocery, "settings": settings}
 
@@ -496,6 +498,35 @@ class CookingAppService:
             week = self._hydrate_current_week()
             return {"grocery": self._build_current_grocery(week)}
 
+    def update_grocery_pantry(self, payload: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            action = str(payload.get("action", "")).strip()
+            settings = self.store.get_settings()
+            staples = [normalize_pantry_name(s) for s in settings.get("pantry_staples", DEFAULT_PANTRY_STAPLES)]
+            staple_set = {s for s in staples if s}
+            need_set = {normalize_pantry_name(s) for s in self.store.get_grocery_need_this_week() if s}
+            norm = normalize_pantry_name(payload.get("name", ""))
+
+            if action == "add_staple" and norm:
+                staple_set.add(norm)
+                need_set.discard(norm)
+            elif action == "remove_staple" and norm:
+                staple_set.discard(norm)
+                need_set.discard(norm)
+            elif action == "need_this_week" and norm:
+                if payload.get("needed", True):
+                    need_set.add(norm)
+                else:
+                    need_set.discard(norm)
+            elif action == "reset_defaults":
+                staple_set = set(DEFAULT_PANTRY_STAPLES)
+                need_set.clear()
+
+            settings = self.store.update_settings({"pantry_staples": sorted(staple_set)})
+            self.store.set_grocery_need_this_week(sorted(need_set))
+            week = self._hydrate_current_week()
+            return {"settings": settings, "grocery": self._build_current_grocery(week)}
+
     def update_settings(self, payload: dict[str, Any]) -> dict[str, Any]:
         with self._lock:
             settings = self.store.update_settings(payload)
@@ -616,6 +647,8 @@ def make_handler(service: CookingAppService) -> type[BaseHTTPRequestHandler]:
                     return self._send_json(service.update_grocery_check(body))
                 if path == "/api/grocery/extra":
                     return self._send_json(service.update_grocery_extra(body))
+                if path == "/api/grocery/pantry":
+                    return self._send_json(service.update_grocery_pantry(body))
                 if path == "/api/settings":
                     return self._send_json(service.update_settings(body))
                 if path == "/api/settings/reset":

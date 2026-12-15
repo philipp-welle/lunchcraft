@@ -144,6 +144,7 @@
       </form>
 
       <div id="grocery-aisles" class="aisle-grid"></div>
+      <div id="grocery-pantry"></div>
     </section>
 
     <!-- TAB 3: RECIPE BOOK -->
@@ -300,6 +301,22 @@
           </div>
         </div>
       </form>
+
+      <div id="pantry-settings-card" class="card settings-card full-span" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h3>🏠 Pantry Staples (Always at Home)</h3>
+          <button type="button" id="btn-reset-pantry" class="btn btn-ghost btn-sm">Reset Defaults</button>
+        </div>
+        <p class="muted">
+          Ingredients kept at home (oils, spices, frozen herbs, basmati rice, etc.) stay out of your main shopping aisles and tuck into a collapsible drawer on the Grocery List. Tap <strong>+ Need</strong> anytime you run low.
+        </p>
+        <form id="form-add-pantry" class="pantry-add-form">
+          <input type="text" id="pantry-add-input" list="pantry-suggestions" placeholder="Add staple (e.g. sesame oil, fish sauce, flour)..." autocomplete="off" required />
+          <datalist id="pantry-suggestions"></datalist>
+          <button type="submit" class="btn btn-secondary">+ Add Staple</button>
+        </form>
+        <div id="pantry-chips" class="pantry-chips-wrap"></div>
+      </div>
     </section>
   </main>
 

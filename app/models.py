@@ -39,6 +39,29 @@ AISLE_ORDER = [
     "Bakery & Frozen",
 ]
 
+DEFAULT_PANTRY_STAPLES: list[str] = [
+    "balsamic vinegar",
+    "basmati rice",
+    "coconut sugar",
+    "coriander",
+    "curry leaves",
+    "dill",
+    "gochujang paste",
+    "honey",
+    "lemon juice",
+    "maple syrup",
+    "milk",
+    "olive oil",
+    "parsley",
+    "rice vinegar",
+    "rosemary",
+    "soy sauce",
+    "spices",
+    "sugar",
+    "thai basil",
+    "vinegar",
+]
+
 DEFAULT_SETTINGS: dict[str, Any] = {
     "user_name": "Phil",
     "partner_name": "Cristina",
@@ -62,6 +85,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "packable_only": False,
     "health_priority": "high",  # "balanced" or "high"
     "exclude_max_rating": 2,  # Exclude rated dishes <= this star count (0 = off, 2 = hide 1-2 star dislikes; unrated 0 always allowed)
+    "pantry_staples": list(DEFAULT_PANTRY_STAPLES),
 }
 
 

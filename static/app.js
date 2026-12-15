@@ -122,10 +122,10 @@ function buildSplitCue(slot, settings) {
 }
 
 function sourceBadge(recipe) {
-  if (recipe.steak_night) return `<span class="badge badge-accent">🥩 Steak Night Split</span>`;
-  if (recipe.source === "curated") return `<span class="badge badge-green">✨ Curated Healthy</span>`;
-  if (recipe.source === "custom") return `<span class="badge badge-user">✎ Added by You</span>`;
-  return `<span class="badge">★ Your Classic</span>`;
+  if (recipe.steak_night) return `<span class="badge badge-accent">🥩 Steak Night</span>`;
+  if (recipe.source === "curated") return `<span class="badge badge-green">✨ Curated</span>`;
+  if (recipe.source === "custom") return `<span class="badge badge-user">✎ Custom</span>`;
+  return `<span class="badge">★ Classic</span>`;
 }
 
 function dishEmoji(recipe) {
@@ -222,8 +222,6 @@ function syncControls() {
   if (s.packable_only) tags.push("Packable");
   if (s.steak_night_mode === "force") tags.push("Steak Night");
   else if (s.steak_night_mode === "off") tags.push("No Steak");
-  const newMix = Number(s.new_recipes_per_week ?? 1);
-  if (newMix > 0) tags.push(`${newMix} new`);
   const ex = Number(s.exclude_max_rating ?? 2);
   if (ex > 0) tags.push(`Hide ≤${ex}★`);
   const summaryEl = document.getElementById("active-filters-summary");
@@ -238,38 +236,24 @@ function renderWeek() {
   const s = state.settings;
   if (!week || !s) return;
 
-  const pTarget = s.partner_target;
   const sum = week.summary;
 
   document.getElementById("week-summary").innerHTML = `
     <span><strong>${sum.total_lunches} lunches</strong> (${(s.days_per_dish || 2) * 2} portions/dish)</span>
     <span class="dot">·</span>
-    <span>${sum.unique_cuisines.length} cuisines (${esc(sum.unique_cuisines.join(", "))})</span>
-    <span class="dot">·</span>
-    <span>Avg ${esc(s.partner_name)}: <strong>${sum.partner_avg.protein_g}g protein</strong> · <strong>${sum.partner_avg.fiber_g}g fiber</strong></span>
-    ${sum.new_recipes_count > 0 ? `<span class="dot">·</span><span>✨ ${sum.new_recipes_count} new pick${sum.new_recipes_count === 1 ? "" : "s"}</span>` : ""}
+    <span>${esc(sum.unique_cuisines.join(", "))}</span>
   `;
 
   const grid = document.getElementById("week-grid");
   grid.innerHTML = week.slots
     .map((slot) => {
       const r = slot.recipe;
-      const pt = slot.portions;
-      const pm = pt.partner_macros;
-      const um = pt.user_macros;
       const ingredientsText = keyIngredientsSummary(r, 6);
-      const splitCueHtml = buildSplitCue(slot, s);
-      const fiberGood = pm.fiber_g >= (pTarget.fiber_g || 10);
-      const protGood = pm.protein_g >= (pTarget.protein_g || 35);
-      const specialTag = r.steak_night
-        ? `<span class="tag-inline tag-accent">🥩 Steak Night</span>`
-        : r.source === "curated"
-        ? `<span class="tag-inline tag-green">✨ New pick</span>`
-        : "";
+      const steakTag = r.steak_night ? `<span class="dot">·</span><span class="tag-inline tag-accent">🥩 Steak Night</span>` : "";
 
       return `
         <article class="card meal-card ${r.steak_night ? "steak-card" : ""}">
-          <div class="meal-hero" data-action="detail" data-id="${esc(r.id)}" title="Click for cooking instructions &amp; quantities">
+          <div class="meal-hero" data-action="detail" data-id="${esc(r.id)}" title="Click for ingredients &amp; cooking instructions">
             ${dishImgTag(r, "meal-hero-img", false)}
             <div class="meal-hero-scrim"></div>
             <div class="meal-hero-top">
@@ -285,35 +269,16 @@ function renderWeek() {
 
           <div class="meal-card-body">
             <div class="meal-header-block">
-              <h3 class="meal-title clickable-title" data-action="detail" data-id="${esc(r.id)}" title="Click for cooking instructions & quantities">${esc(r.name)}</h3>
+              <h3 class="meal-title clickable-title" data-action="detail" data-id="${esc(r.id)}" title="Click for ingredients &amp; cooking instructions">${esc(r.name)}</h3>
               <p class="meal-meta">
                 <span>${r.prep_time_min} min</span>
                 <span class="dot">·</span>
                 <span>${esc(r.category)}</span>
-                <span class="dot">·</span>
-                <span>${esc(packLabel(r.packability))}</span>
-                ${specialTag ? `<span class="dot">·</span>${specialTag}` : ""}
+                ${steakTag}
               </p>
             </div>
 
             <p class="meal-ingredients">${esc(ingredientsText)}</p>
-
-            <div class="meal-info-panel">
-              <div class="info-row">
-                <span class="info-label">Macros (${esc(s.partner_name)})</span>
-                <span class="info-metrics">
-                  <span class="metric-chip ${protGood ? "metric-good" : ""}">${pm.protein_g}g protein</span>
-                  <span class="metric-chip ${fiberGood ? "metric-good" : ""}">${pm.fiber_g}g fiber</span>
-                </span>
-              </div>
-              <div class="info-row info-row-split">
-                <span class="info-label">Plate Split</span>
-                <span class="info-split-val">${splitCueHtml}</span>
-              </div>
-              <div class="info-sub">
-                ${esc(s.user_name)}: ${um.protein_g}g protein · ${um.fiber_g}g fiber${pt.user_kcal_gap >= 75 && r.user_booster ? ` · Top-up available in cook view` : ""}
-              </div>
-            </div>
           </div>
 
           <div class="meal-card-footer">
@@ -325,9 +290,8 @@ function renderWeek() {
               </button>
             </div>
             <div class="footer-right">
-              ${r.url ? `<a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener" title="Open external recipe">Link ↗</a>` : ""}
               <button class="btn btn-primary btn-sm" data-action="detail" data-id="${esc(r.id)}">
-                Quantities &amp; Cook
+                View Recipe
               </button>
             </div>
           </div>
@@ -400,7 +364,7 @@ function renderRecipes() {
   const dislikedCount = state.recipes.filter((r) => isDisliked(r.rating)).length;
   const subEl = document.getElementById("recipes-subtitle");
   if (subEl) {
-    subEl.textContent = `${state.recipes.length} recipes total (${userCount} your classics · ${curatedCount} curated healthy & Steak-Night · ${customCount} added by you${dislikedCount ? ` · ${dislikedCount} filtered out by star rating` : ""})`;
+    subEl.textContent = `${state.recipes.length} recipes total (${userCount} our classics · ${curatedCount} curated healthy & Steak-Night · ${customCount} custom${dislikedCount ? ` · ${dislikedCount} hidden by star rating` : ""})`;
   }
 
   const q = document.getElementById("recipe-search").value.trim().toLowerCase();
@@ -623,7 +587,6 @@ async function openRecipeDetail(recipeId) {
       ${sourceBadge(r)}
       <span class="badge">⏱ ${r.prep_time_min} min</span>
       <span class="badge">${esc(r.category)}</span>
-      ${packBadge(r.packability)}
       ${r.equipment?.length ? `<span class="badge">🍳 ${esc(r.equipment.join(", "))}</span>` : ""}
     `;
     document.getElementById("detail-title").textContent = r.name;
@@ -728,14 +691,12 @@ async function openRecipeDetail(recipeId) {
       </div>
 
       <div class="callout callout-accent">
-        <strong>⚖️ How to Cook Once & Plate for Two Goals</strong>
+        <strong>⚖️ How to Split &amp; Plate</strong>
         <ul>${pt.plating_guide.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
       </div>
 
-      ${stepsHtml}
-
       <div>
-        <h3 class="section-heading">⚖️ Exact Ingredient Quantities (${pt.total_portions} portions = ${pt.days_per_dish} days)</h3>
+        <h3 class="section-heading">⚖️ Ingredients (${pt.total_portions} portions = ${pt.days_per_dish} days)</h3>
         <table class="portion-table">
           <thead>
             <tr>
@@ -749,10 +710,7 @@ async function openRecipeDetail(recipeId) {
         </table>
       </div>
 
-      <div class="callout callout-neutral">
-        <strong>🥡 Work-Lunch Packability Tip</strong>
-        <span>${esc(r.packability_tip)}</span>
-      </div>
+      ${stepsHtml}
 
       ${tweaksHtml}
 
@@ -855,7 +813,6 @@ function openRecipeForm(recipe = null) {
   document.getElementById("rf-packability").value = recipe ? recipe.packability : "excellent";
   document.getElementById("rf-health").value = recipe ? recipe.health_score : 8;
   document.getElementById("rf-steak").checked = Boolean(recipe?.steak_night);
-  document.getElementById("rf-pack-tip").value = recipe ? recipe.packability_tip || "" : "";
   document.getElementById("rf-booster").value = recipe ? recipe.user_booster || "" : "";
   document.getElementById("rf-steps").value = recipe ? (recipe.steps || []).join("\n") : "";
   document.getElementById("rf-tweaks").value = recipe ? (recipe.healthy_tweaks || []).join("\n") : "";
@@ -1021,7 +978,7 @@ function bindEvents() {
         packability: document.getElementById("rf-packability").value,
         health_score: Number(document.getElementById("rf-health").value) || 8,
         steak_night: document.getElementById("rf-steak").checked,
-        packability_tip: document.getElementById("rf-pack-tip").value.trim(),
+        packability_tip: "Pack in an airtight container.",
         user_booster: document.getElementById("rf-booster").value.trim(),
         steps: document
           .getElementById("rf-steps")
@@ -1061,7 +1018,7 @@ function bindEvents() {
     try {
       const payload = {
         partner_name: document.getElementById("set-partner-name").value.trim() || "Cristina",
-        user_name: document.getElementById("set-user-name").value.trim() || "You",
+        user_name: document.getElementById("set-user-name").value.trim() || "Phil",
         partner_target: {
           kcal: Number(document.getElementById("set-partner-kcal").value),
           protein_g: Number(document.getElementById("set-partner-protein").value),

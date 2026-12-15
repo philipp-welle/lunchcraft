@@ -56,6 +56,6 @@ def generate_fallback_steps(recipe: Recipe) -> list[str]:
             f"Cook {', '.join(vegs[:4])} with the aromatics and sauces over medium heat until tender-crisp and well combined."
         )
     steps.append(
-        "Taste and adjust salt, pepper, or acidity. Plate Cristina's and Your portions using the cooked split weights above, and pack half straight into tomorrow's work lunch boxes."
+        "Taste and adjust salt, pepper, or acidity. Plate Cristina's and Phil's portions using the cooked split weights above, and pack half straight into tomorrow's work lunch boxes."
     )
     return steps

@@ -40,7 +40,7 @@ AISLE_ORDER = [
 ]
 
 DEFAULT_SETTINGS: dict[str, Any] = {
-    "user_name": "You",
+    "user_name": "Phil",
     "partner_name": "Cristina",
     "user_target": {
         "kcal": 850,

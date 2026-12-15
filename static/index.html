@@ -112,7 +112,7 @@
       <div class="panel-header card">
         <div>
           <h2>Combined Weekly Grocery List</h2>
-          <p class="muted" id="grocery-subtitle">Scaled for 4 portions per dish (2× Cristina + 2× You)</p>
+          <p class="muted" id="grocery-subtitle">Scaled for 4 portions per dish (2× Cristina + 2× Phil)</p>
         </div>
         <div class="header-actions">
           <span class="progress-text" id="grocery-progress">0 / 0 checked</span>
@@ -151,7 +151,7 @@
       <div class="panel-header card">
         <div>
           <h2>Recipe Book</h2>
-          <p class="muted" id="recipes-subtitle">Your 69 classics + curated high-fiber/high-protein picks + Steak-Night splits</p>
+          <p class="muted" id="recipes-subtitle">Our 69 classics + curated high-fiber/high-protein picks + Steak-Night splits</p>
         </div>
         <button id="btn-add-recipe" class="btn btn-primary">+ Add Recipe</button>
       </div>
@@ -181,9 +181,9 @@
         </select>
         <select id="filter-source">
           <option value="">All Sources</option>
-          <option value="user">Your Usuals</option>
-          <option value="curated">Curated Healthy Picks</option>
-          <option value="custom">Added by You</option>
+          <option value="user">Our Classics</option>
+          <option value="curated">Curated Healthy</option>
+          <option value="custom">Custom</option>
         </select>
         <select id="filter-rating">
           <option value="all">All Ratings</option>
@@ -233,7 +233,7 @@
     <section id="tab-settings" class="tab-panel">
       <form id="form-settings" class="settings-grid">
         <div class="card settings-card">
-          <h3>🎯 Partner Goals (Weight-Loss Lunch)</h3>
+          <h3>🎯 Cristina's Goals (Weight-Loss Lunch)</h3>
           <div class="form-row">
             <label>Name <input type="text" id="set-partner-name" required /></label>
           </div>
@@ -246,7 +246,7 @@
         </div>
 
         <div class="card settings-card">
-          <h3>⚡ Your Goals (Higher-Calorie Lunch)</h3>
+          <h3>⚡ Phil's Goals (Higher-Calorie Lunch)</h3>
           <div class="form-row">
             <label>Name <input type="text" id="set-user-name" required /></label>
           </div>
@@ -255,7 +255,7 @@
             <label>Protein (g) <input type="number" id="set-user-protein" min="20" max="120" required /></label>
             <label>Fiber (g) <input type="number" id="set-user-fiber" min="4" max="40" required /></label>
           </div>
-          <p class="hint">Boosts your carb & healthy-fat plate portion first, and suggests effortless plate toppers when a lean dish has a calorie gap.</p>
+          <p class="hint">Boosts Phil's carb & healthy-fat plate portion first, and suggests effortless plate toppers when a lean dish has a calorie gap.</p>
         </div>
 
         <div class="card settings-card full-span">
@@ -406,9 +406,8 @@
             <span class="hint">One per line or comma-separated, e.g. <code>150g salmon</code>, <code>60g quinoa</code>, <code>2 pcs eggs</code>.</span>
           </label>
         </div>
-        <div class="form-row two">
-          <label>Packing Tip <input type="text" id="rf-pack-tip" placeholder="e.g. Pack sauce in small tub" /></label>
-          <label>Calorie Top-up for You <input type="text" id="rf-booster" placeholder="e.g. +40g rice & half avocado (+280 kcal)" /></label>
+        <div class="form-row">
+          <label>Calorie Top-up for Phil (optional) <input type="text" id="rf-booster" placeholder="e.g. +40g rice & half avocado (+280 kcal)" /></label>
         </div>
         <div class="form-row">
           <label>Cooking Instructions (one step per line)

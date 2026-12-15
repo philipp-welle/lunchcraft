@@ -68,7 +68,7 @@ window.LunchCraftEngine = (() => {
   };
 
   const DEFAULT_SETTINGS = {
-    user_name: "You",
+    user_name: "Phil",
     partner_name: "Cristina",
     user_target: { kcal: 850, protein_g: 45, fiber_g: 12 },
     partner_target: { kcal: 500, protein_g: 35, fiber_g: 10 },
@@ -720,7 +720,7 @@ window.LunchCraftEngine = (() => {
     if (vegs.length) {
       steps.push(`Cook ${vegs.slice(0, 4).join(", ")} with the sauces and aromatics over medium heat until tender-crisp and well combined.`);
     }
-    steps.push("Taste and adjust seasoning. Plate Cristina's and Your portions using the cooked split weights above, and pack half straight into tomorrow's work lunch boxes.");
+    steps.push("Taste and adjust seasoning. Plate Cristina's and Phil's portions using the cooked split weights above, and pack half straight into tomorrow's work lunch boxes.");
     return steps;
   }
 

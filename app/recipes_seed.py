@@ -85,7 +85,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["pot", "teflon pan"],
             health_score=7,
             healthy_tweaks=["Double the peas & mushrooms for +4g fiber.", "Swap half the cream for light cooking cream or skyr off the heat."],
-            user_booster="Extra 40g dry rice + 1 tsp butter stirred into your bowl (+185 kcal).",
+            user_booster="Extra 40g dry rice + 1 tsp butter stirred into Phil's bowl (+185 kcal).",
         ),
         _r(
             "u-spaetzle-pilzrahmsauce",
@@ -106,7 +106,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["KitchenAid mixer", "pot", "stainless pan"],
             health_score=6,
             healthy_tweaks=["Use 50% wholewheat flour in the Spaetzle dough and wilt a big handful of spinach into the sauce.", "Add 100g white beans or extra egg to boost protein."],
-            user_booster="Top your bowl with 25g grated Parmesan + 1 tbsp toasted pine nuts (+195 kcal).",
+            user_booster="Top Phil's bowl with 25g grated Parmesan + 1 tbsp toasted pine nuts (+195 kcal).",
         ),
         _r(
             "u-thai-chicken-curry",
@@ -217,7 +217,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["pot", "kettle"],
             health_score=9,
             healthy_tweaks=["Massive fiber (15g+!) from split peas & lentils. Serve Cristina with a boiled egg or dollop of skyr for extra protein."],
-            user_booster="Extra 50g dry rice + 1 tbsp ghee tadka on your bowl (+280 kcal).",
+            user_booster="Extra 50g dry rice + 1 tbsp ghee tadka on Phil's bowl (+280 kcal).",
         ),
         _r(
             "u-kaese-spaetzle",
@@ -237,7 +237,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["KitchenAid mixer", "pot", "teflon pan"],
             health_score=5,
             healthy_tweaks=["Bump the braised cabbage to 150g per person for fiber & volume.", "Keep bacon optional/skip on veggie weeks; weigh Cristina's cheese at 35g."],
-            user_booster="Extra 30g Swiss cheese + crispy caramelized onions on your portion (+190 kcal).",
+            user_booster="Extra 30g Swiss cheese + crispy caramelized onions on Phil's portion (+190 kcal).",
             notes="Note: contains optional bacon — omit for strict vegetarian weeks.",
         ),
         _r(
@@ -258,7 +258,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["KitchenAid mixer", "oven"],
             health_score=4,
             healthy_tweaks=["Great weekend/longer-break treat (>45 min with dough rise). Pair Cristina's slices with a big arugula/tomato side salad and lean ham instead of salami."],
-            user_booster="Drizzle 1 tbsp chili-garlic olive oil + extra mozzarella on your half (+200 kcal).",
+            user_booster="Drizzle 1 tbsp chili-garlic olive oil + extra mozzarella on Phil's half (+200 kcal).",
         ),
         _r(
             "u-spaghetti-bolognese",
@@ -299,7 +299,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["pot", "kettle"],
             health_score=8,
             healthy_tweaks=["Potatoes are super filling per calorie for Cristina! Double the spinach for extra fiber."],
-            user_booster="Extra 150g potatoes + 1 extra egg + 10g butter melted on yours (+260 kcal).",
+            user_booster="Extra 150g potatoes + 1 extra egg + 10g butter melted on Phil's (+260 kcal).",
         ),
         _r(
             "u-fischstaebchen",
@@ -337,7 +337,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["stainless pan", "oven"],
             health_score=6,
             healthy_tweaks=["Layer baby spinach or sliced zucchini between sheets to add fiber and lighten each square."],
-            user_booster="Cut yourself a 1.5x square + side of garlic bread (+280 kcal).",
+            user_booster="Cut Phil a 1.5x square + side of garlic bread (+280 kcal).",
             notes="Takes ~65 min including baking — filtered out of <=45 min lunch mode by default.",
         ),
         _r(
@@ -399,7 +399,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["pot", "oven"],
             health_score=7,
             healthy_tweaks=["Slow-cooked (>45 min), best for weekend prep rather than a 45 min lunch break. Serve with braised red cabbage for fiber."],
-            user_booster="Extra 150g potatoes + extra gravy spooned over yours (+180 kcal).",
+            user_booster="Extra 150g potatoes + extra gravy spooned over Phil's (+180 kcal).",
         ),
         _r(
             "u-meatloaf",
@@ -532,7 +532,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["teflon pan", "pot"],
             health_score=9,
             healthy_tweaks=["Double the green beans (150g/serving) for extra fiber & crunch."],
-            user_booster="Extra 50g dry rice + 2nd crispy fried egg on your plate (+285 kcal).",
+            user_booster="Extra 50g dry rice + 2nd crispy fried egg on Phil's plate (+285 kcal).",
         ),
         _r(
             "u-korean-gochujang-chicken",
@@ -744,7 +744,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["stainless pan", "pot"],
             health_score=8,
             healthy_tweaks=["Use 2 full bell peppers + a handful of spinach in the sauce; lighten cream 50/50 with Greek yogurt off the heat."],
-            user_booster="Extra 50g dry rice + 1 tsp butter on yours (+235 kcal).",
+            user_booster="Extra 50g dry rice + 1 tsp butter on Phil's (+235 kcal).",
         ),
         _r(
             "u-hotdogs",
@@ -784,7 +784,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["teflon pan"],
             health_score=9,
             healthy_tweaks=["Serve with a side of salted steamed edamame & smashed cucumber to hit fiber + protein goals."],
-            user_booster="Add 60g steamed rice + chili oil drizzle on your plate (+280 kcal).",
+            user_booster="Add 60g steamed rice + chili oil drizzle on Phil's plate (+280 kcal).",
         ),
         _r(
             "u-veg-gyoza",
@@ -971,7 +971,7 @@ def build_seed_recipes() -> list[Recipe]:
             equipment=["pot", "oven"],
             health_score=7,
             healthy_tweaks=["60 min cook time. Fold white beans into the filling for protein & fiber, and use top-crust only."],
-            user_booster="Larger slice + extra cheese baked on your side of the crust (+250 kcal).",
+            user_booster="Larger slice + extra cheese baked on Phil's side of the crust (+250 kcal).",
         ),
         _r(
             "u-chicken-pie",
@@ -1066,7 +1066,7 @@ def build_seed_recipes() -> list[Recipe]:
             url="https://www.recipetineats.com/satay-chicken-with-peanut-sauce/",
             equipment=["stainless pan", "pot", "blender"],
             health_score=8,
-            healthy_tweaks=["Peanut sauce is calorie-dense — plating it on the side lets Cristina enjoy 2 tbsp while you go all-in!", "Add steamed broccoli alongside cucumber for fiber."],
+            healthy_tweaks=["Peanut sauce is calorie-dense — plating it on the side lets Cristina enjoy 2 tbsp while Phil goes all-in!", "Add steamed broccoli alongside cucumber for fiber."],
             user_booster="Extra 45g dry rice + double peanut sauce + crushed peanuts (+320 kcal).",
         ),
         _r(
@@ -1183,7 +1183,7 @@ def build_seed_recipes() -> list[Recipe]:
             ],
             equipment=["stainless pan", "pot"],
             health_score=8,
-            healthy_tweaks=["Loaded with broccoli & carrots for fiber; keep peanut sauce measured (1.5 tbsp for Cristina, generous pour for you)."],
+            healthy_tweaks=["Loaded with broccoli & carrots for fiber; keep peanut sauce measured (1.5 tbsp for Cristina, generous pour for Phil)."],
             user_booster="Extra 45g dry rice + extra 1 tbsp peanut butter + crushed peanuts (+315 kcal).",
             notes="Pre-filled with a balanced peanut-chicken veggie base — edit ingredients anytime in Recipe Book!",
         ),
@@ -1351,7 +1351,7 @@ def build_seed_recipes() -> list[Recipe]:
             ],
             equipment=["stainless pan", "oven"],
             health_score=8,
-            healthy_tweaks=["Adding black beans + wholewheat tortillas gives 11g+ fiber! Give Cristina 1 loaded enchilada + side salad, and 2 for you."],
+            healthy_tweaks=["Adding black beans + wholewheat tortillas gives 11g+ fiber! Give Cristina 1 loaded enchilada + side salad, and 2 for Phil."],
             user_booster="2 full enchiladas + half an avocado + extra cheese (+340 kcal).",
         ),
         _r(
@@ -2104,7 +2104,7 @@ def build_seed_recipes() -> list[Recipe]:
         # =====================================================================
         _r(
             "s-chimichurri-steak-halloumi",
-            "Steak Night: Chimichurri Sirloin (Cristina) / Crispy Halloumi (You) Quinoa Bowls",
+            "Steak Night: Chimichurri Sirloin (Cristina) / Crispy Halloumi (Phil) Quinoa Bowls",
             "steak_split", "Quinoa/Couscous", "Mexican", "curated", 30, "excellent",
             "Amazing room-temp or warm! Pack chimichurri in a small tub; Cristina slices steak thin so it stays tender.",
             [
@@ -2126,19 +2126,19 @@ def build_seed_recipes() -> list[Recipe]:
             health_score=10,
             steak_night=True,
             partner_protein_note="Cristina: 155g pan-seared lean sirloin steak (medium-rare, rested & sliced thin) — 35g protein!",
-            user_protein_note="You: 130g golden pan-seared halloumi (seared in the same stainless pan right before/after the steak!) — 29g protein + extra beans/quinoa.",
+            user_protein_note="Phil: 130g golden pan-seared halloumi (seared in the same stainless pan right before/after the steak!) — 29g protein + extra beans/quinoa.",
             healthy_tweaks=["Blitz fresh chimichurri in your blender in 30 seconds. Both plates share 100% of the same quinoa-black-bean bowl!"],
             user_booster="Extra 35g dry quinoa + extra half avocado + generous chimichurri drizzle (+270 kcal).",
             steps=[
                 "Cook quinoa; warm black beans, corn & diced bell pepper together.",
                 "Blitz parsley, coriander, garlic, vinegar, chilli & olive oil into bright chimichurri.",
-                "Sear Cristina's seasoned sirloin in hot stainless pan (3 min/side, rest) and pan-sear your halloumi slices in the same pan (2 min/side).",
+                "Sear Cristina's seasoned sirloin in hot stainless pan (3 min/side, rest) and pan-sear Phil's halloumi slices in the same pan (2 min/side).",
                 "Assemble both bowls and spoon chimichurri over each.",
             ],
         ),
         _r(
             "s-peppercorn-steak-salmon",
-            "Steak Night: Peppercorn Rump Steak (Cristina) / Smoked Trout (You) with Crushed Potatoes & Green Beans",
+            "Steak Night: Peppercorn Rump Steak (Cristina) / Smoked Trout (Phil) with Crushed Potatoes & Green Beans",
             "steak_split", "Potato", "European", "curated", 30, "excellent",
             "Zero extra fish cooking! Smoked trout flakes cold or room-temp over warm mustard potatoes & beans; Cristina slices steak thin for day 2.",
             [
@@ -2159,19 +2159,19 @@ def build_seed_recipes() -> list[Recipe]:
             health_score=10,
             steak_night=True,
             partner_protein_note="Cristina: 160g lean rump steak seared with cracked black pepper (~248 kcal, 36g protein).",
-            user_protein_note="You: 165g supermarket hot-smoked trout flaked straight over warm dill-mustard potatoes & beans (~277 kcal, 36g protein — zero extra pan work!).",
+            user_protein_note="Phil: 165g supermarket hot-smoked trout flaked straight over warm dill-mustard potatoes & beans (~277 kcal, 36g protein — zero extra pan work!).",
             healthy_tweaks=["Rump steak is super lean while smoked trout is zero-cook; crushed potatoes + garlic green beans + mushrooms pack 11g+ fiber."],
             user_booster="Extra 150g crushed baby potatoes tossed with 1 tbsp olive oil/butter (+255 kcal).",
             steps=[
                 "Boil halved baby potatoes 14 min (toss trimmed green beans in for the final 4 min); drain and crush lightly with olive oil, garlic & chopped dill.",
                 "Sear Cristina's salt-and-cracked-pepper rump steak in a hot stainless pan 3 min/side; transfer to a board to rest 5 min before slicing.",
                 "Saute sliced mushrooms in the same pan 3 min, deglaze with stock & mustard, and swirl in Greek yogurt off the heat for a quick creamy sauce.",
-                "Plate Cristina's sliced steak with peppercorn-mushroom sauce and flake your hot-smoked trout over your larger portion of dill-mustard potatoes & beans.",
+                "Plate Cristina's sliced steak with peppercorn-mushroom sauce and flake Phil's hot-smoked trout over Phil's larger portion of dill-mustard potatoes & beans.",
             ],
         ),
         _r(
             "s-korean-steak-tofu-bibimbap",
-            "Steak Night: Korean Flank Steak (Cristina) / Crispy Sesame Tofu (You) Bibimbap",
+            "Steak Night: Korean Flank Steak (Cristina) / Crispy Sesame Tofu (Phil) Bibimbap",
             "steak_split", "Rice", "Korean", "curated", 35, "excellent",
             "Bibimbap boxes pack cleanly — reheat base & protein, top with gochujang drizzle!",
             [
@@ -2193,18 +2193,18 @@ def build_seed_recipes() -> list[Recipe]:
             health_score=10,
             steak_night=True,
             partner_protein_note="Cristina: 150g marinated sliced flank steak seared high-heat for 3 min (~240 kcal, 33g protein + egg).",
-            user_protein_note="You: 175g crispy soy-sesame tofu cubes seared in the same pan (~252 kcal, 28g protein + egg & edamame).",
+            user_protein_note="Phil: 175g crispy soy-sesame tofu cubes seared in the same pan (~252 kcal, 28g protein + egg & edamame).",
             healthy_tweaks=["Spinach, carrots, mushrooms, edamame & brown rice deliver 12g+ fiber and huge visual volume."],
             user_booster="Extra 50g dry rice + 2nd fried egg + extra 1 tsp sesame oil (+310 kcal).",
             steps=[
                 "Cook brown rice; quick-saute spinach, julienned carrots, mushrooms & edamame in one batch.",
-                "Pan-crisp marinated tofu for you, then flash-sear Cristina's thinly sliced flank steak in the same hot pan.",
+                "Pan-crisp marinated tofu for Phil, then flash-sear Cristina's thinly sliced flank steak in the same hot pan.",
                 "Fry eggs, assemble bowls, and drizzle with gochujang-sesame sauce.",
             ],
         ),
         _r(
             "s-balsamic-steak-chicken-lentil",
-            "Steak Night: Balsamic Sirloin (Cristina) / Lemon-Oregano Chicken (You) with Warm Lentil Salad",
+            "Steak Night: Balsamic Sirloin (Cristina) / Lemon-Oregano Chicken (Phil) with Warm Lentil Salad",
             "steak_split", "Quinoa/Couscous", "Mediterranean", "curated", 35, "excellent",
             "Warm or room-temp French lentil & roasted veg salad — zero soggy textures on day 2!",
             [
@@ -2225,13 +2225,13 @@ def build_seed_recipes() -> list[Recipe]:
             health_score=10,
             steak_night=True,
             partner_protein_note="Cristina: 150g balsamic-glazed lean sirloin steak (~258 kcal, 34g protein).",
-            user_protein_note="You: 175g golden lemon-oregano chicken thighs (~310 kcal, 34g protein).",
+            user_protein_note="Phil: 175g golden lemon-oregano chicken thighs (~310 kcal, 34g protein).",
             healthy_tweaks=["Lentils + zucchini + spinach + tomatoes pack 14g+ fiber and keep Cristina full all afternoon."],
             user_booster="2 slices olive-oil sourdough + extra 25g feta (+290 kcal).",
             steps=[
                 "Sear zucchini & cherry tomatoes in stainless pan; toss with warm lentils, spinach, garlic, parsley & balsamic.",
-                "Sear your lemon-oregano chicken thighs (6 min/side) and Cristina's sirloin steak (3 min/side).",
-                "Plate over warm lentil salad, crumble feta, and add sourdough slices for you.",
+                "Sear Phil's lemon-oregano chicken thighs (6 min/side) and Cristina's sirloin steak (3 min/side).",
+                "Plate over warm lentil salad, crumble feta, and add sourdough slices for Phil.",
             ],
         ),
         *build_extra_curated_recipes(),

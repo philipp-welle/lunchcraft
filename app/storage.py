@@ -11,8 +11,8 @@ from typing import Any
 from app.models import DEFAULT_SETTINGS, Recipe
 from app.recipes_seed import build_seed_recipes
 
-# Increment whenever built-in seed catalog gets major updates (e.g. Sydney fish, photos, detailed 5-7 step instructions)
-SEED_VERSION = 4
+# Increment whenever built-in seed catalog gets major updates
+SEED_VERSION = 5
 
 
 class StateStore:
@@ -50,6 +50,8 @@ class StateStore:
                 merged_settings[k].update(v)
             else:
                 merged_settings[k] = v
+        if str(merged_settings.get("user_name", "")).strip().lower() == "you":
+            merged_settings["user_name"] = "Phil"
         state["settings"] = merged_settings
 
         # Sync seed recipes: add missing ones, and if seed_version upgraded, refresh

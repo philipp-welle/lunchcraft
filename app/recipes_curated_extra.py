@@ -206,7 +206,7 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "chicken", "Rice", "Thai", 25, "good",
             "Reheat 90 seconds so snow peas & bell peppers stay snappy.",
             [ing("chicken breast", 155), ing("brown basmati rice", 60), ing("snow peas", 100), ing("broccoli", 95), ing("bell pepper", 75), ing("cashew nuts", 22, plate_separately=True), ing("soy sauce", 15), ing("oyster sauce", 12), ing("ginger", 10), ing("garlic", 2), ing("sesame oil", 5)],
-            "Plate cashews separately so Cristina gets a measured crunch and you get a handful!",
+            "Plate cashews separately so Cristina gets a measured crunch and Phil gets a handful!",
             "Extra 50g rice + 30g cashews (+340 kcal).",
             health=9,
         ),
@@ -316,7 +316,7 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "chicken", "Bread", "Indian", 25, "good",
             "Pack filling and crunchy slaw separate from wrap; roll at lunch!",
             [ing("chicken breast", 150), ing("chickpeas", 85), ing("wholewheat wraps", 1.5), ing("cabbage", 85), ing("cucumber", 70), ing("greek yoghurt", 65), ing("red onion", 30), ing("lemon juice", 12), ing("coriander", 10), ing("spices", 2)],
-            "Cristina gets 1 loaded high-fiber wrap + extra spiced chickpea slaw; you get 2 wraps!",
+            "Cristina gets 1 loaded high-fiber wrap + extra spiced chickpea slaw; Phil gets 2 wraps!",
             "2 full wraps + 2 tbsp hummus + 20g cashews (+330 kcal).",
             health=9,
         ),
@@ -337,7 +337,7 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Savory gochujang cabbage & sweet potato chicken reheats wonderfully.",
             [ing("chicken thighs", 155), ing("cabbage", 140), ing("sweet potato", 110), ing("brown basmati rice", 50), ing("carrots", 65), ing("gochujang paste", 20), ing("soy sauce", 12), ing("garlic", 2), ing("ginger", 8), ing("spring onion", 20), ing("sesame seeds", 5)],
             "Massive cabbage & sweet potato volume makes this super filling under 500 kcal.",
-            "Extra 50g rice + 25g mozzarella melted on your half (+300 kcal).",
+            "Extra 50g rice + 25g mozzarella melted on Phil's half (+300 kcal).",
             health=9,
         ),
         _c(
@@ -1114,7 +1114,7 @@ def build_extra_curated_recipes() -> list[Recipe]:
         # =====================================================================
         _c(
             "s-teriyaki-steak-salmon-soba",
-            "Steak Night: Ginger-Soy Sirloin (Cristina) / Miso Salmon (You) Sesame Soba Bowls",
+            "Steak Night: Ginger-Soy Sirloin (Cristina) / Miso Salmon (Phil) Sesame Soba Bowls",
             "steak_split", "Noodle", "Japanese", 30, "excellent",
             "Slice steak thin for day 2; soba, broccoli & edamame taste great warm or cold!",
             [
@@ -1128,11 +1128,11 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Extra 45g soba + half avocado + extra sesame oil drizzle (+330 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 155g ginger-soy seared lean sirloin steak (~266 kcal, 35g protein).",
-            user_note="You: 165g miso-sesame crispy salmon fillet (~343 kcal, 34g protein + omega-3s).",
+            user_note="Phil: 165g miso-sesame crispy salmon fillet (~343 kcal, 34g protein + omega-3s).",
         ),
         _c(
             "s-fajita-steak-chicken-quinoa",
-            "Steak Night: Fajita Flank Steak (Cristina) / Lime-Chipotle Chicken (You) Black Bean Bowls",
+            "Steak Night: Fajita Flank Steak (Cristina) / Lime-Chipotle Chicken (Phil) Black Bean Bowls",
             "steak_split", "Quinoa/Couscous", "Mexican", 30, "excellent",
             "Pack salsa & avocado separate; reheats cleanly in 2 minutes.",
             [
@@ -1146,11 +1146,11 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Extra 40g quinoa + half avocado + 25g cheddar (+345 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 155g seared cumin-lime flank steak sliced thin (~248 kcal, 34g protein).",
-            user_note="You: 170g smoky chipotle chicken thighs seared in the same skillet (~300 kcal, 33g protein).",
+            user_note="Phil: 170g smoky chipotle chicken thighs seared in the same skillet (~300 kcal, 33g protein).",
         ),
         _c(
             "s-greek-steak-prawns-bulgur",
-            "Steak Night: Oregano Rump Steak (Cristina) / Garlic-Lemon Prawns (You) Greek Bulgur Bowls",
+            "Steak Night: Oregano Rump Steak (Cristina) / Garlic-Lemon Prawns (Phil) Greek Bulgur Bowls",
             "steak_split", "Quinoa/Couscous", "Mediterranean", 30, "excellent",
             "Pack tzatziki separately; eats awesome warm or room-temp!",
             [
@@ -1165,11 +1165,11 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Extra 40g bulgur + 30g feta + 1.5 tbsp olive oil (+370 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 155g lean oregano-lemon rump steak (~240 kcal, 35g protein).",
-            user_note="You: 185g sizzling garlic-lemon prawns (~183 kcal, 39g protein + generous bulgur & feta).",
+            user_note="Phil: 185g sizzling garlic-lemon prawns (~183 kcal, 39g protein + generous bulgur & feta).",
         ),
         _c(
             "s-thai-crying-tiger-steak-tempeh",
-            "Steak Night: Thai Crying-Tiger Sirloin (Cristina) / Smoky Sesame Tempeh (You) Rice Salad",
+            "Steak Night: Thai Crying-Tiger Sirloin (Cristina) / Smoky Sesame Tempeh (Phil) Rice Salad",
             "steak_split", "Rice", "Thai", 30, "excellent",
             "Zero-microwave office lunch! Pack spicy tamarind-lime dipping sauce in a small pot.",
             [
@@ -1184,11 +1184,11 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Extra 50g rice + 30g roasted peanuts + fried egg (+390 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 150g charred sirloin sliced thin over crisp Thai herb salad (~258 kcal, 34g protein).",
-            user_note="You: 150g caramelized soy-garlic tempeh slices (~288 kcal, 30g protein + 10g extra fiber!).",
+            user_note="Phil: 150g caramelized soy-garlic tempeh slices (~288 kcal, 30g protein + 10g extra fiber!).",
         ),
         _c(
             "s-italian-tagliata-steak-halloumi",
-            "Steak Night: Tuscan Tagliata Steak (Cristina) / Herbed Halloumi (You) White Bean & Rocket",
+            "Steak Night: Tuscan Tagliata Steak (Cristina) / Herbed Halloumi (Phil) White Bean & Rocket",
             "steak_split", "Bread", "Italian", 25, "excellent",
             "Warm Tuscan rosemary white beans & rocket pack cleanly; pack sourdough separately.",
             [
@@ -1203,11 +1203,11 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "2 slices olive-oil toasted sourdough + 20g shaved Parmesan (+305 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 155g sliced Tuscan rump tagliata with balsamic & shaved Parmesan (~240 kcal, 35g protein).",
-            user_note="You: 130g golden pan-seared halloumi over the same warm white beans & rocket (~410 kcal, 29g protein).",
+            user_note="Phil: 130g golden pan-seared halloumi over the same warm white beans & rocket (~410 kcal, 29g protein).",
         ),
         _c(
             "s-moroccan-harissa-steak-tofu-couscous",
-            "Steak Night: Harissa Flank Steak (Cristina) / Crispy Harissa Tofu (You) Chickpea Couscous",
+            "Steak Night: Harissa Flank Steak (Cristina) / Crispy Harissa Tofu (Phil) Chickpea Couscous",
             "steak_split", "Quinoa/Couscous", "Middle Eastern", 30, "excellent",
             "Pack lemon-mint yogurt separately; couscous & spiced chickpeas reheat fast.",
             [
@@ -1221,7 +1221,7 @@ def build_extra_curated_recipes() -> list[Recipe]:
             "Extra 40g couscous + 2 tbsp hummus + 25g toasted almonds (+370 kcal).",
             health=10, steak_night=True,
             partner_note="Cristina: 155g harissa-rubbed seared flank steak (~248 kcal, 34g protein).",
-            user_note="You: 180g crispy harissa-glazed firm tofu cubes (~259 kcal, 28g protein + extra chickpeas).",
+            user_note="Phil: 180g crispy harissa-glazed firm tofu cubes (~259 kcal, 28g protein + extra chickpeas).",
         ),
     ]
     return recipes

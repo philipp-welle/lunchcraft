@@ -550,8 +550,9 @@ function renderRecipes() {
 
   grid.innerHTML = filtered
     .map((r) => {
-      const pm = r.partner_macros;
       const disliked = isDisliked(r.rating);
+      const steakTag = r.steak_night ? `<span class="dot">·</span><span class="tag-inline tag-accent">🥩 Steak Night</span>` : "";
+      const lastTag = r.last_cooked ? `<span class="dot">·</span><span>Last: ${esc(r.last_cooked)}</span>` : "";
       return `
         <div class="card recipe-card ${disliked ? "disliked-card" : ""}">
           <div class="recipe-thumb-wrap" data-action="detail" data-id="${esc(r.id)}">
@@ -561,29 +562,24 @@ function renderRecipes() {
             </button>
           </div>
           <div class="recipe-card-inner">
-            <div class="recipe-card-head">
-              <div>
-                <div class="recipe-card-title clickable-title" data-action="detail" data-id="${esc(r.id)}">${esc(r.name)}</div>
-                <div class="muted" style="font-size:0.79rem;margin-top:2px">
-                  ${esc(r.category)} · ${esc(r.main)} · ${esc(r.carbs)} · Health ${r.health_score}/10
-                </div>
-              </div>
+            <div class="meal-header-block">
+              <div class="recipe-card-title clickable-title" data-action="detail" data-id="${esc(r.id)}">${esc(r.name)}</div>
+              <p class="meal-meta">
+                <span>${r.prep_time_min} min</span>
+                <span class="dot">·</span>
+                <span>${esc(r.category)}</span>
+                ${steakTag}
+                ${lastTag}
+              </p>
             </div>
-            <div class="badge-row">
-              ${sourceBadge(r)}
-              <span class="badge ${r.prep_time_min > 45 ? "badge-warn" : ""}">⏱ ${r.prep_time_min}m</span>
-              ${packBadge(r.packability)}
-              ${disliked ? `<span class="badge badge-danger">Hidden (${r.rating}★)</span>` : ""}
-              ${r.last_cooked ? `<span class="badge">Last: ${esc(r.last_cooked)}</span>` : ""}
-            </div>
-            <div class="recipe-macros-line">
-              <span><strong>${pm.protein_g}g</strong> protein · <strong>${pm.fiber_g}g</strong> fiber</span>
-              <span class="muted">${esc(keyIngredientsSummary(r, 3))}</span>
-            </div>
+            <p class="meal-ingredients">${esc(keyIngredientsSummary(r, 6))}</p>
             <div class="recipe-actions">
-              ${renderStars(r.id, r.rating)}
+              <div class="footer-left">
+                ${renderStars(r.id, r.rating, true)}
+                ${disliked ? `<span class="badge badge-danger">Hidden</span>` : ""}
+              </div>
               <div class="control-group" style="gap:5px">
-                <button class="btn btn-secondary btn-sm" data-action="detail" data-id="${esc(r.id)}">Cook</button>
+                <button class="btn btn-primary btn-sm" data-action="detail" data-id="${esc(r.id)}">View</button>
                 <button class="btn btn-ghost btn-sm" data-action="edit-recipe" data-id="${esc(r.id)}">Edit</button>
                 <select class="btn-sm" data-assign-recipe="${esc(r.id)}" style="padding:5px 6px;font-size:0.78rem">
                   <option value="">+ Week…</option>

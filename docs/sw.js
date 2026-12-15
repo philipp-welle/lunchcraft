@@ -1,14 +1,14 @@
 /* LunchCraft Offline-First Service Worker (GitHub Pages subpath-safe) */
 
-const CACHE_NAME = "lunchcraft-pwa-v8";
+const CACHE_NAME = "lunchcraft-pwa-v9";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=8",
+  "./styles.css?v=9",
   "./manifest.json",
-  "./js/engine.js?v=8",
-  "./js/sync.js?v=8",
-  "./js/app.js?v=8",
+  "./js/engine.js?v=9",
+  "./js/sync.js?v=9",
+  "./js/app.js?v=9",
   "./data/seed.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

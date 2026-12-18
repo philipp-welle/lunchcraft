@@ -234,5 +234,61 @@
   "u-kartoffeleintopf": {
     "status": "done",
     "size": 763912
+  },
+  "u-erbseneintopf": {
+    "status": "done",
+    "size": 833907
+  },
+  "u-quinoa-roasted-veg-feta": {
+    "status": "done",
+    "size": 812518
+  },
+  "u-falafel-wrap": {
+    "status": "done",
+    "size": 863418
+  },
+  "u-chicken-enchiladas": {
+    "status": "done",
+    "size": 845809
+  },
+  "u-veg-enchiladas": {
+    "status": "done",
+    "size": 846228
+  },
+  "u-veggy-peanut-stirfry": {
+    "status": "done",
+    "size": 781085
+  },
+  "u-pasta-basil-pesto": {
+    "status": "done",
+    "size": 859249
+  },
+  "u-chana-masala": {
+    "status": "done",
+    "size": 816779
+  },
+  "u-kaju-masala": {
+    "status": "done",
+    "size": 810660
+  },
+  "u-mushroom-masala": {
+    "status": "done",
+    "size": 836566
+  },
+  "u-mango-fish-curry": {
+    "status": "done",
+    "size": 826538
+  },
+  "u-calamari-masala": {
+    "status": "done",
+    "size": 813576
+  },
+  "u-marry-me-chicken": {
+    "status": "done",
+    "size": 835841
+  },
+  "c-lemon-herb-chicken-beans": {
+    "status": "done",
+    "size": 886106
   }
 }

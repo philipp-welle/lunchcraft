@@ -346,5 +346,61 @@
   "c-med-cod-white-bean-puttanesca": {
     "status": "done",
     "size": 797537
+  },
+  "s-balsamic-steak-chicken-lentil": {
+    "status": "done",
+    "size": 909813
+  },
+  "x-chk-greek-souvlaki-bulgur": {
+    "status": "done",
+    "size": 858909
+  },
+  "x-chk-moroccan-chickpea-skillet": {
+    "status": "done",
+    "size": 814857
+  },
+  "x-chk-teriyaki-broccoli-soba": {
+    "status": "done",
+    "size": 838617
+  },
+  "x-chk-tuscan-kale-white-bean": {
+    "status": "done",
+    "size": 859105
+  },
+  "x-chk-thai-basil-peanut-noodles": {
+    "status": "done",
+    "size": 793999
+  },
+  "x-chk-tandoori-lentil-bowls": {
+    "status": "done",
+    "size": 861821
+  },
+  "x-chk-fajita-quinoa-skillet": {
+    "status": "done",
+    "size": 852053
+  },
+  "x-chk-mustard-leek-barley": {
+    "status": "done",
+    "size": 820347
+  },
+  "x-chk-korean-kimchi-fried-rice": {
+    "status": "done",
+    "size": 795274
+  },
+  "x-chk-pesto-zucchini-chickpea-pasta": {
+    "status": "done",
+    "size": 838435
+  },
+  "x-chk-vietnamese-lemongrass-bowls": {
+    "status": "done",
+    "size": 829836
+  },
+  "x-chk-med-artichoke-olives": {
+    "status": "done",
+    "size": 864953
+  },
+  "x-chk-indian-palak-chicken": {
+    "status": "done",
+    "size": 782396
   }
 }

@@ -402,5 +402,61 @@
   "x-chk-indian-palak-chicken": {
     "status": "done",
     "size": 782396
+  },
+  "c-spanish-garlic-prawns-chickpeas": {
+    "status": "done",
+    "size": 874665
+  },
+  "c-crispy-trout-lentil-salad": {
+    "status": "done",
+    "size": 825487
+  },
+  "c-thai-larb-lean-beef": {
+    "status": "done",
+    "size": 827167
+  },
+  "s-peppercorn-steak-salmon": {
+    "status": "done",
+    "size": 840039
+  },
+  "s-korean-steak-tofu-bibimbap": {
+    "status": "done",
+    "size": 856385
+  },
+  "x-chk-german-herb-quark-potatoes": {
+    "status": "done",
+    "size": 844966
+  },
+  "x-chk-sesame-cashew-stirfry": {
+    "status": "done",
+    "size": 812494
+  },
+  "x-chk-mexican-verde-soup": {
+    "status": "done",
+    "size": 858727
+  },
+  "x-chk-harissa-sweet-potato-tray": {
+    "status": "done",
+    "size": 847676
+  },
+  "x-chk-japanese-oyakodon-greens": {
+    "status": "done",
+    "size": 742421
+  },
+  "x-chk-pomegranate-walnut-tabbouleh": {
+    "status": "done",
+    "size": 879199
+  },
+  "x-chk-creamy-mushroom-buckwheat": {
+    "status": "done",
+    "size": 811971
+  },
+  "x-chk-thai-green-curry-noodles": {
+    "status": "done",
+    "size": 794950
+  },
+  "x-chk-italian-cacciatore-polenta": {
+    "status": "done",
+    "size": 858514
   }
 }

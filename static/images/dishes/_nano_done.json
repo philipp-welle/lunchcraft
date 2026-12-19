@@ -290,5 +290,61 @@
   "c-lemon-herb-chicken-beans": {
     "status": "done",
     "size": 886106
+  },
+  "u-chilli-garlic-salmon-quinoa": {
+    "status": "done",
+    "size": 841012
+  },
+  "c-gochujang-turkey-edamame": {
+    "status": "done",
+    "size": 845917
+  },
+  "c-med-chicken-shawarma-bowls": {
+    "status": "done",
+    "size": 859125
+  },
+  "c-green-goddess-pesto-orzo": {
+    "status": "done",
+    "size": 864654
+  },
+  "c-chipotle-chicken-quinoa-skillet": {
+    "status": "done",
+    "size": 862923
+  },
+  "c-harissa-tofu-chickpea-couscous": {
+    "status": "done",
+    "size": 850087
+  },
+  "c-turkish-lentil-soup-halloumi": {
+    "status": "done",
+    "size": 843288
+  },
+  "c-cottage-cheese-red-pepper-lentil-pasta": {
+    "status": "done",
+    "size": 845439
+  },
+  "c-sesame-tempeh-soba-salad": {
+    "status": "done",
+    "size": 836449
+  },
+  "c-black-bean-sweet-potato-shakshuka": {
+    "status": "done",
+    "size": 852706
+  },
+  "c-palak-tofu-saag": {
+    "status": "done",
+    "size": 808195
+  },
+  "c-med-lentil-eggplant-feta": {
+    "status": "done",
+    "size": 839012
+  },
+  "c-miso-salmon-soba": {
+    "status": "done",
+    "size": 843172
+  },
+  "c-med-cod-white-bean-puttanesca": {
+    "status": "done",
+    "size": 797537
   }
 }

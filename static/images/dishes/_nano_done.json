@@ -458,5 +458,25 @@
   "x-chk-italian-cacciatore-polenta": {
     "status": "done",
     "size": 858514
+  },
+  "x-chk-cajun-chicken-black-bean-rice": {
+    "status": "done",
+    "size": 836149
+  },
+  "x-chk-miso-butter-chicken-udon": {
+    "status": "done",
+    "size": 801577
+  },
+  "x-chk-med-stuffed-pepper-skillet": {
+    "status": "done",
+    "size": 853866
+  },
+  "x-chk-indian-tikka-chickpea-wraps": {
+    "status": "done",
+    "size": 823544
+  },
+  "x-chk-lemon-garlic-turkey-meatballs": {
+    "status": "done",
+    "size": 908451
   }
 }

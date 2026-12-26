@@ -478,5 +478,57 @@
   "x-chk-lemon-garlic-turkey-meatballs": {
     "status": "done",
     "size": 908451
+  },
+  "x-chk-korean-dakgalbi-cabbage": {
+    "status": "done",
+    "size": 857158
+  },
+  "x-chk-peruvian-green-sauce-bowls": {
+    "status": "done",
+    "size": 838196
+  },
+  "x-chk-german-cabbage-apple-skillet": {
+    "status": "done",
+    "size": 809377
+  },
+  "x-chk-italian-ricotta-spinach-pasta": {
+    "status": "done",
+    "size": 833212
+  },
+  "x-chk-pesto-caprese-farro": {
+    "status": "done",
+    "size": 837821
+  },
+  "x-chk-indian-korma-light": {
+    "status": "done",
+    "size": 788899
+  },
+  "x-chk-roasted-fennel-citrus-chicken": {
+    "status": "done",
+    "size": 921884
+  },
+  "x-veg-smoky-lentil-bolognese": {
+    "status": "done",
+    "size": 811086
+  },
+  "x-veg-crispy-tofu-broccoli-peanut": {
+    "status": "done",
+    "size": 766849
+  },
+  "x-veg-halloumi-lentil-tabbouleh": {
+    "status": "done",
+    "size": 845684
+  },
+  "x-veg-indian-tadka-dal-spinach": {
+    "status": "done",
+    "size": 834518
+  },
+  "x-veg-mexican-black-bean-quinoa-stuffed": {
+    "status": "done",
+    "size": 797419
+  },
+  "x-veg-paneer-tikka-masala-light": {
+    "status": "done",
+    "size": 829821
   }
 }

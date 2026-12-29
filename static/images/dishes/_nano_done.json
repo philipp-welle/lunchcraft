@@ -530,5 +530,57 @@
   "x-veg-paneer-tikka-masala-light": {
     "status": "done",
     "size": 829821
+  },
+  "x-veg-marry-me-butter-beans": {
+    "status": "done",
+    "size": 850013
+  },
+  "x-veg-seitan-pepper-stirfry": {
+    "status": "done",
+    "size": 844600
+  },
+  "x-veg-japanese-miso-tofu-udon": {
+    "status": "done",
+    "size": 810245
+  },
+  "x-veg-greek-gigantes-feta": {
+    "status": "done",
+    "size": 866191
+  },
+  "x-veg-cottage-cheese-pesto-pasta": {
+    "status": "done",
+    "size": 782923
+  },
+  "x-veg-moroccan-chickpea-couscous": {
+    "status": "done",
+    "size": 806581
+  },
+  "x-veg-thai-red-curry-tofu": {
+    "status": "done",
+    "size": 863833
+  },
+  "x-veg-german-lentil-spaetzle-light": {
+    "status": "done",
+    "size": 843506
+  },
+  "x-veg-beetroot-goat-cheese-barley": {
+    "status": "done",
+    "size": 860481
+  },
+  "x-veg-tempeh-fajita-bowls": {
+    "status": "done",
+    "size": 839524
+  },
+  "x-veg-indian-chana-saag": {
+    "status": "done",
+    "size": 770385
+  },
+  "x-veg-italian-caponata-chickpeas": {
+    "status": "done",
+    "size": 765029
+  },
+  "x-veg-egg-fried-quinoa-edamame": {
+    "status": "done",
+    "size": 839641
   }
 }

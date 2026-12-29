@@ -12,7 +12,7 @@ from app.models import DEFAULT_SETTINGS, Recipe
 from app.recipes_seed import build_seed_recipes
 
 # Increment whenever built-in seed catalog gets major updates
-SEED_VERSION = 5
+SEED_VERSION = 6
 
 
 class StateStore:

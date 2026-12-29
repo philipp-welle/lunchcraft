@@ -197,6 +197,7 @@ NUTRITION_TABLE: dict[str, tuple[str, str, str, bool, float, float, float, float
     "coconut milk": ("ml", "fat_sauce", "Canned & Legumes", False, 1.80, 0.018, 0.0, 0.030, 0.180),
     "coconut cream": ("ml", "fat_sauce", "Canned & Legumes", False, 2.40, 0.022, 0.0, 0.040, 0.240),
     "mozzarella": ("g", "fat_sauce", "Dairy & Eggs", True, 2.80, 0.220, 0.0, 0.022, 0.200),
+    "grated mozzarella": ("g", "fat_sauce", "Dairy & Eggs", True, 2.80, 0.220, 0.0, 0.022, 0.200),
     "swiss cheese": ("g", "fat_sauce", "Dairy & Eggs", True, 3.80, 0.270, 0.0, 0.015, 0.290),
     "parmesan": ("g", "fat_sauce", "Dairy & Eggs", True, 4.20, 0.360, 0.0, 0.032, 0.286),
     "feta": ("g", "fat_sauce", "Dairy & Eggs", True, 2.64, 0.142, 0.0, 0.041, 0.213),

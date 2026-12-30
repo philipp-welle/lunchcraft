@@ -582,5 +582,57 @@
   "x-veg-egg-fried-quinoa-edamame": {
     "status": "done",
     "size": 839641
+  },
+  "x-veg-korean-tofu-kimchi-stew": {
+    "status": "done",
+    "size": 788605
+  },
+  "x-veg-med-roasted-squash-sage-lentils": {
+    "status": "done",
+    "size": 789887
+  },
+  "x-veg-lebanese-mujadara-yogurt": {
+    "status": "done",
+    "size": 796060
+  },
+  "x-veg-broccoli-cheddar-white-bean-soup": {
+    "status": "done",
+    "size": 868285
+  },
+  "x-veg-italian-eggplant-lentil-pasta": {
+    "status": "done",
+    "size": 788796
+  },
+  "x-veg-japanese-sesame-tofu-soba": {
+    "status": "done",
+    "size": 796842
+  },
+  "x-veg-med-halloumi-roasted-veg-quinoa": {
+    "status": "done",
+    "size": 860851
+  },
+  "x-veg-turkish-bulgur-egg-bowl": {
+    "status": "done",
+    "size": 823161
+  },
+  "x-veg-italian-pesto-white-bean-gnocchi": {
+    "status": "done",
+    "size": 820352
+  },
+  "x-veg-thai-green-mango-tofu-salad": {
+    "status": "done",
+    "size": 816694
+  },
+  "x-veg-french-mushroom-lentil-bourguignon": {
+    "status": "done",
+    "size": 822451
+  },
+  "x-veg-mexican-chipotle-tofu-burrito": {
+    "status": "done",
+    "size": 843577
+  },
+  "x-fish-moroccan-cod-chickpeas": {
+    "status": "done",
+    "size": 842754
   }
 }

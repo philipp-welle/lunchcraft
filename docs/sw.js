@@ -1,6 +1,6 @@
 /* LunchCraft Offline-First Service Worker (GitHub Pages subpath-safe) */
 
-const CACHE_NAME = "lunchcraft-pwa-v18";
+const CACHE_NAME = "lunchcraft-pwa-v19";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

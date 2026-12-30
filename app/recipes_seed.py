@@ -35,6 +35,7 @@ def _r(
     user_protein_note: str = "",
     notes: str = "",
     steps: list[str] | None = None,
+    days_per_dish: int | None = None,
 ) -> Recipe:
     return Recipe(
         id=rid,
@@ -57,6 +58,7 @@ def _r(
         user_protein_note=user_protein_note,
         notes=notes,
         steps=steps or [],
+        days_per_dish=days_per_dish,
     )
 
 
@@ -322,24 +324,25 @@ def build_seed_recipes() -> list[Recipe]:
             "u-lasagne",
             "Lasagne",
             "beef", "Noodle", "Italian", "user", 65, "excellent",
-            "Slices hold together even better on day 2 — amazing work lunch when you have time to bake it.",
+            "Makes a full 6-portion tray (3 days) — slices hold together even better on days 2 & 3.",
             [
-                ing("lean minced beef", 140),
-                ing("lasagne noodles", 65),
-                ing("canned tomatoes", 150),
-                ing("grated mozzarella", 45, plate_separately=False),
-                ing("sour cream", 45, plate_separately=False),
-                ing("onion", 50),
-                ing("garlic", 2),
-                ing("red wine", 25),
-                ing("spinach", 75),
-                ing("olive oil", 8),
+                ing("lean minced beef", 190, plate_separately=False),
+                ing("lasagne noodles", 45, plate_separately=False),
+                ing("canned tomatoes", 152, plate_separately=False),
+                ing("grated mozzarella", 40, plate_separately=False),
+                ing("sour cream", 46, plate_separately=False),
+                ing("onion", 38, plate_separately=False),
+                ing("garlic", 1, plate_separately=False),
+                ing("red wine", 20, plate_separately=False),
+                ing("spinach", 45, plate_separately=False),
+                ing("olive oil", 5, plate_separately=False),
             ],
             equipment=["stainless pan", "oven"],
             health_score=6,
             healthy_tweaks=["Layer baby spinach or sliced zucchini between sheets to add fiber and lighten each square."],
             user_booster="Cut Phil a 1.5x square + side of garlic bread (+280 kcal).",
-            notes="Takes ~65 min including baking — filtered out of <=45 min lunch mode by default.",
+            notes="Full 6-portion batch (1 kg mince + 2 cans tomatoes, 3 days). Takes ~65 min including baking.",
+            days_per_dish=3,
         ),
         _r(
             "u-chilli-con-carne",

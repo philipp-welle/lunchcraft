@@ -150,6 +150,7 @@ class Recipe:
     rating: int = 0  # 0 (unrated) to 5
     steps: list[str] = field(default_factory=list)
     image: str = ""  # Local path (/images/dishes/<id>.jpg or /uploads/...) or URL
+    days_per_dish: int | None = None  # Optional override (e.g. 3 days = 6 portions for batch dishes like Lasagne)
 
     @property
     def slot(self) -> str:
@@ -190,4 +191,5 @@ class Recipe:
             rating=int(data.get("rating", 0)),
             steps=list(data.get("steps", [])),
             image=str(data.get("image", "")).strip(),
+            days_per_dish=int(data["days_per_dish"]) if data.get("days_per_dish") else None,
         )

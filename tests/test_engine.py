@@ -74,7 +74,8 @@ class TestRecipesAndPortions(unittest.TestCase):
             um = dual["user_macros"]
             self.assertGreater(pm["kcal"], 250, f"Too low kcal for {r.name}")
             self.assertGreater(um["kcal"], pm["kcal"], f"User should have more kcal than Cristina for {r.name}")
-            self.assertEqual(dual["total_portions"], 4)
+            expected_portions = (r.days_per_dish or DEFAULT_SETTINGS["days_per_dish"]) * 2
+            self.assertEqual(dual["total_portions"], expected_portions)
             if 400 <= pm["kcal"] <= 600:
                 on_or_near += 1
         # At least 90% of recipes should land Cristina cleanly in the 400-600 kcal window

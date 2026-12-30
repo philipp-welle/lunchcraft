@@ -256,7 +256,7 @@ window.LunchCraftEngine = (() => {
       partner_target: { ...DEFAULT_SETTINGS.partner_target, ...(settings?.partner_target || {}) },
       user_target: { ...DEFAULT_SETTINGS.user_target, ...(settings?.user_target || {}) },
     };
-    const days = Number(cfg.days_per_dish || 2);
+    const days = Number(recipe.days_per_dish || cfg.days_per_dish || 2);
 
     const pBuckets = {};
     const uBuckets = {};

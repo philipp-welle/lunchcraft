@@ -171,7 +171,7 @@ def calculate_dual_portions(
     cfg = {**DEFAULT_SETTINGS, **(settings or {})}
     partner_target = cfg["partner_target"]
     user_target = cfg["user_target"]
-    days = int(cfg.get("days_per_dish", 2))
+    days = int(recipe.days_per_dish or cfg.get("days_per_dish", 2))
 
     # Measure base calories in each bucket for partner & user
     p_buckets: dict[str, float] = {}

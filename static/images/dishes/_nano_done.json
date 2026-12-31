@@ -690,5 +690,29 @@
   "x-fish-seabass-fennel-potatoes": {
     "status": "done",
     "size": 808862
+  },
+  "x-fish-salmon-feta-dill-bulgur": {
+    "status": "done",
+    "size": 843967
+  },
+  "x-fish-korean-gochujang-salmon-bowls": {
+    "status": "done",
+    "size": 803071
+  },
+  "x-fish-mackerel-beetroot-horseradish": {
+    "status": "done",
+    "size": 845290
+  },
+  "x-fish-indian-prawn-moilee": {
+    "status": "done",
+    "size": 783112
+  },
+  "x-fish-mexican-shrimp-taco-bowls": {
+    "status": "done",
+    "size": 810368
+  },
+  "x-fish-trout-buckwheat-asparagus": {
+    "status": "done",
+    "size": 796537
   }
 }

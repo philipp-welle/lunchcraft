@@ -634,5 +634,61 @@
   "x-fish-moroccan-cod-chickpeas": {
     "status": "done",
     "size": 842754
+  },
+  "x-veg-vietnamese-tofu-vermicelli": {
+    "status": "done",
+    "size": 832729
+  },
+  "x-veg-mexican-huevos-rancheros-bowls": {
+    "status": "done",
+    "size": 877575
+  },
+  "x-veg-spanish-spinach-chickpeas": {
+    "status": "done",
+    "size": 793541
+  },
+  "x-veg-german-kartoffel-quark-linsen": {
+    "status": "done",
+    "size": 781234
+  },
+  "x-veg-indian-rajma-masala": {
+    "status": "done",
+    "size": 825828
+  },
+  "x-veg-indian-aloo-matar-paneer": {
+    "status": "done",
+    "size": 799663
+  },
+  "x-veg-italian-cacio-pepe-white-beans": {
+    "status": "done",
+    "size": 801325
+  },
+  "x-veg-middle-eastern-shakshuka-lentil": {
+    "status": "done",
+    "size": 892311
+  },
+  "x-veg-seitan-gyros-pita": {
+    "status": "done",
+    "size": 871656
+  },
+  "x-veg-moroccan-harira-lentil-soup": {
+    "status": "done",
+    "size": 903184
+  },
+  "x-fish-salmon-teriyaki-edamame": {
+    "status": "done",
+    "size": 805736
+  },
+  "x-fish-thai-prawn-pineapple-fried-rice": {
+    "status": "done",
+    "size": 789443
+  },
+  "x-fish-shrimp-scampi-chickpea-pasta": {
+    "status": "done",
+    "size": 851624
+  },
+  "x-fish-seabass-fennel-potatoes": {
+    "status": "done",
+    "size": 808862
   }
 }

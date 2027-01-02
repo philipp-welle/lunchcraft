@@ -714,5 +714,57 @@
   "x-fish-trout-buckwheat-asparagus": {
     "status": "done",
     "size": 796537
+  },
+  "x-fish-fresh-tuna-poke-bowls": {
+    "status": "done",
+    "size": 806315
+  },
+  "x-fish-mussels-tomato-fennel-bread": {
+    "status": "done",
+    "size": 809559
+  },
+  "x-fish-italian-salmon-lentil-pasta": {
+    "status": "done",
+    "size": 838759
+  },
+  "x-fish-vietnamese-prawn-noodle-salad": {
+    "status": "done",
+    "size": 835408
+  },
+  "x-fish-cod-curry-lentils": {
+    "status": "done",
+    "size": 756545
+  },
+  "x-meat-pork-tenderloin-apple-barley": {
+    "status": "done",
+    "size": 952908
+  },
+  "x-meat-pork-ginger-cabbage-soba": {
+    "status": "done",
+    "size": 865207
+  },
+  "x-meat-korean-lean-beef-bibimbap": {
+    "status": "done",
+    "size": 823589
+  },
+  "x-meat-greek-lamb-bulgur-bowls": {
+    "status": "done",
+    "size": 810529
+  },
+  "x-meat-italian-lean-beef-white-bean-ragu": {
+    "status": "done",
+    "size": 802393
+  },
+  "x-meat-mexican-beef-sweet-potato-skillet": {
+    "status": "done",
+    "size": 841806
+  },
+  "x-meat-thai-pork-green-bean-stirfry": {
+    "status": "done",
+    "size": 816666
+  },
+  "x-meat-scallops-pea-puree-quinoa": {
+    "status": "done",
+    "size": 765535
   }
 }
